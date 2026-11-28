@@ -54,7 +54,7 @@ public class UserService {
      */
     public boolean authenticate(String username, String password) throws SQLException {
         // Note the ? mark in the query. It is a place holder that we will later replace.
-        final String sql = "select * from user where username = ?";
+        final String sql = "select * from users where username = ?";
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
@@ -115,7 +115,7 @@ public class UserService {
     public boolean registerUser(String username, String password, String firstName, String lastName)
             throws SQLException {
         // Note the ? marks in the SQL statement. They are placeholders like mentioned above.
-        final String registerSql = "insert into user (username, password, firstName, lastName) values (?, ?, ?, ?)";
+        final String registerSql = "insert into users (username, password, firstName, lastName) values (?, ?, ?, ?)";
 
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement registerStmt = conn.prepareStatement(registerSql)) {
@@ -138,7 +138,7 @@ public class UserService {
      * @return A user object of the given userId (if it exists) or null (if it doesn't).
      */
     public User getUser(String userId) {
-        final String getUserSql = "select * from user where userId = ?";
+        final String getUserSql = "select * from users where userId = ?";
 
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement getUserStmt = conn.prepareStatement(getUserSql)) {
