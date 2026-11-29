@@ -37,19 +37,7 @@ nav a:hover {
     border: 0.8pt solid var(--frame-color);
     border-radius: 4pt;
 }
-.separator-bottom {
-    border-bottom: 0.8pt solid var(--frame-color);
-}
-.title-bar {
-    font-size: 12pt;
-    color: var(--action-item-color);
-    padding: 8pt 0;
-    text-align: left;
-}
-.title-bar form {
-    display: inline-block;
-    margin-left: 8pt;
-}
+
 .action-button {
     /* background-color: #657786; */
     background-color: var(--box-color);;
@@ -79,11 +67,11 @@ nav a:hover {
     margin-right: 0;
 }
 .content-center {
-    max-width: 480pt;
+    max-width: 720pt;
     margin: 0 auto;
 }
 .container {
-    max-width: 480pt;
+    max-width: 720pt;
     margin: 24pt auto;
     background-color: var(--box-color);
     border-radius: 4pt;
