@@ -44,6 +44,6 @@ This project is meant to simulate an archive web application, where users can vi
 <br> In essence, both `database_setup.sql` and `RecipeDatasetImporter.java` will be ran on each app-startup and will ensure that your docker container is not missing the database or any of the tables. `RecipeDatasetImporter.java` will then try to load the recipes from `dataset.csv` into your docker container (into the "recipe" table) and will refer to the hashcodes in "recipeHashes" table to avoid adding duplicates.
 3) Finally, in a similar way manner of the "recipeHashes" table, there is another table called "importSuccess" that has a single row with a boolean, a version code, and a timestamp. This represents whether or not (and when) `RecipeDatasetImporter.java` has been ran in its entirety successfully (i.e. `dataset.csv` has been fully loaded into docker). This is used as a bigger shortcut in the web-app's startups after its first so the entire importting process can be skipped. 
 
-## Known Shortcommings:
+## Known Shortcomings:
 1) This project assumes that `dataset.csv` will remain unchanged.
 2) This project makes no attempt to evaluate the SQL tables. If it is missing, it will be added, but if a table has incorrect features or rows, this project will not check for or correct it. 
