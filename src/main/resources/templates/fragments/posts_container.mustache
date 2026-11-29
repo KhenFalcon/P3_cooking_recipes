@@ -5,9 +5,11 @@ This is a project developed by Dr. Menik to give the students an opportunity to 
 -->
 <div class="container">
     <!-- Posts Section -->
+    
     <div class="posts">
         {{#posts}}
-            {{> fragments/post}}
+            <-- DEPRECIATED: {{> fragments/post}} -->
+            <p> DEPRECIATED: Instead of adding a "posts" object to the mv, add a "recipes" object instead. This "recipes" object (for the home page), should be a list (like "posts") that contain recipes that are posted from users this logged-in user follows.</p>
         {{/posts}}
     </div>
 </div>
