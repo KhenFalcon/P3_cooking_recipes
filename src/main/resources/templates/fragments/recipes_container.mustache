@@ -1,0 +1,12 @@
+<div class="container">
+    <!-- Recipes Section -->
+    
+    <div class="posts">
+        {{#recipes}}
+            {{> fragments/recipe}}
+        {{/recipes}}
+        {{^recipes}}
+            <p> Missing list of recipes </p>
+        {{/recipes}}
+    </div>
+</div>

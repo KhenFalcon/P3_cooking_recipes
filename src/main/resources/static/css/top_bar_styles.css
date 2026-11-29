@@ -1,0 +1,43 @@
+.separator-bottom {
+    min-width: 500pt;
+    border-bottom: 0.8pt solid var(--frame-color);
+}
+
+.pfp {
+    display: inline-flex;
+    align-items: center;
+}
+
+.pfp img {
+    display: block;
+    border-radius: 50%;
+    width: 36pt;
+    height: 36pt;
+    margin: 0;
+    border: 1pt solid var(--normal-text-color);
+}
+
+.pf-logout {
+    display: block;
+    padding: 8pt;
+
+    border-radius: 10px; 
+
+    background-color: red;
+    color: white;
+}
+
+.title-bar {
+    display: flex;
+    justify-content: center;
+    font-size: 12pt;
+    color: var(--action-item-color);
+    padding: 8pt 0;
+    align-items: center;
+    gap: 8pt;
+}
+.title-bar form {
+    display: inline-block;
+    /* margin: 0, 8pt; */
+    width: max-content;
+}

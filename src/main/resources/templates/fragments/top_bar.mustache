@@ -5,19 +5,27 @@ This is a project developed by Dr. Menik to give the students an opportunity to 
 -->
 <div class="separator-bottom">
     <div class="title-bar content-center">
-        CSCI x370 MICROBLOGGING PLATFORM
-        <form action="/hashtagsearch" method="get">
-            <input name="hashtags" class="short-input" type="text" placeholder="Search hashtags">
+        CSCI x370 COOKING AND RECIPES
+        <form action="/usersearch" method="get">
+            <input name="user" class="short-input" type="text" placeholder="Search users">
         </form>
+        <a class="pfp" href="/profile"> 
+            {{#loggedInUser}}
+                <img src="{{profileImagePath}}" alt="User avatar">
+            {{/loggedInUser}}
+        </a>
+        <button class="pf-logout" onclick="window.location.href='/login'">
+            <b>Logout</b>
+        </button>
     </div>
 </div>
 <div class="separator-bottom">
     <nav class="content-center">
         <a href="/">Home</a>
-        <a href="/profile">Profile</a>
-        <a href="/people">People</a>
+        <a href="/p-recipe">New Recipe</a>
+        <a href="/r-recipes">Find Recipes</a>
+        <a href="/f-recipes">Recipes For Me</a>
         <a href="/bookmarks">Bookmarks</a>
-        <a href="/login">Logout</a>
     </nav>
 </div>
 

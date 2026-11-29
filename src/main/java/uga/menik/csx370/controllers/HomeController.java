@@ -71,8 +71,9 @@ public class HomeController {
         // Enable the following line if you want to show no content message.
         // Do that if your content list is empty.
         if(posts.isEmpty())
-            mv.addObject("isNoContent", true); 
+            mv.addObject("isNoContent", true);
 
+        mv.addObject("loggedInUser", userService.getLoggedInUser());
         return mv;
     }
 
