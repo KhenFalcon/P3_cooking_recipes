@@ -22,8 +22,6 @@ This project is meant to simulate an archive web application, where users can vi
 **Sophia Park:**
 
 **Adiva Parisa:**
-- Added recommendation scoring, ranking, and filtering to exclude users with no recommendation signals.
-- Integrated the recommendations into the People page with a message for when no recommendations are available.
 
 ## How to Use:
 - Make sure Docker is running, and has a proper x370 container running.
