@@ -18,6 +18,7 @@ import uga.menik.csx370.models.Post;
 import uga.menik.csx370.models.User;
 import uga.menik.csx370.services.BookmarksService;
 import uga.menik.csx370.services.UserService;
+import uga.menik.csx370.utility.Utility;
 
 /**
  * Handles /bookmarks and its sub URLs.
@@ -52,8 +53,8 @@ public class BookmarksController {
         // Following lines populate sample data.
         User user = userService.getLoggedInUser();
 
-        List<Post> posts = bookmarksService.getPosts(user.getUserId());
-        mv.addObject("posts", posts);
+        // List<Post> recipes = Utility.createSampleRecipes();
+        // mv.addObject("recipes", recipes);
 
         // If an error occured, you can set the following property with the
         // error message to show the error message to the user.
@@ -61,9 +62,10 @@ public class BookmarksController {
         mv.addObject("errorMessage", errorMessage);
 
         // Show no content message if posts is empty
-        if (posts.isEmpty())
+        // if (posts.isEmpty())
             mv.addObject("isNoContent", true);
 
+        mv.addObject("loggedInUser", userService.getLoggedInUser());
         return mv;
     }
     

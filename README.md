@@ -12,28 +12,22 @@ This project is meant to simulate an archive web application, where users can vi
 **Provided Code:**
 
 **Mia Martinez:**
-- Implemented profile page
 
 **Amy Vu:**
-- Implemented posting function
-- Implemented targetted posts on home page
 
 **Joshua Mark:**
-- Implemented bookmarks page
 - Created github and README files
+- Worked on front-end
 
 **Sophia Park:**
-- Implemented viewing posts of specific user (profile page)
-- Implemented listing all users in the platform (people page)
-- Managed contribution form
 
 **Adiva Parisa:**
 - Added recommendation scoring, ranking, and filtering to exclude users with no recommendation signals.
 - Integrated the recommendations into the People page with a message for when no recommendations are available.
 
 ## How to Use:
-- Make sure Docker is running, and has a running container.
-- Start the webapp. This can be done by running the appropriate `.bat` or `.sh` file (depends on your OS).
+- Make sure Docker is running, and has a proper x370 container running.
+- Start the webapp. This can be done by running the appropriate `.bat` (windows) or `.sh` (linux) file.
     - If the running the appropriate start file does not work, try opening the file in a text-editor (or IDE) and copy-pasting the command directly into Powershell (this has been a re-occuring problem).  
 
 ## Some Other Notes:
