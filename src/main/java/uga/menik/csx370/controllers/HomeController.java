@@ -20,8 +20,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import uga.menik.csx370.models.Post;
+import uga.menik.csx370.models.Recipe;
 import uga.menik.csx370.services.PostService;
 import uga.menik.csx370.services.UserService;
+import uga.menik.csx370.utility.Utility;
 
 /**
  * This controller handles the home page and some of it's sub URLs.
@@ -52,15 +54,8 @@ public class HomeController {
         ModelAndView mv = new ModelAndView("home_page");
 
         // Populates sample data.
-        String loggedInUserId = userService.getLoggedInUser().getUserId();
-        List<Post> posts = postService.getPostsFromFollowedUsers(loggedInUserId);
-
-        // Posts need to be sorted by recency (project requirements)
-        posts = posts.stream()
-                .sorted(Comparator.comparing(Post::getPostDate).reversed())
-                .collect(Collectors.toList());
-
-        mv.addObject("posts", posts);
+        List<Recipe> recipes = Utility.createSampleRecipes();
+        mv.addObject("recipes", recipes);
 
         // If an error occured, you can set the following property with the
         // error message to show the error message to the user.
@@ -70,7 +65,7 @@ public class HomeController {
 
         // Enable the following line if you want to show no content message.
         // Do that if your content list is empty.
-        if(posts.isEmpty())
+        if(recipes.isEmpty())
             mv.addObject("isNoContent", true);
 
         mv.addObject("loggedInUser", userService.getLoggedInUser());
