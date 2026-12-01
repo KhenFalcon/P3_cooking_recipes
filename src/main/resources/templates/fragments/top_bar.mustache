@@ -13,6 +13,9 @@ This is a project developed by Dr. Menik to give the students an opportunity to 
             {{#loggedInUser}}
                 <img src="{{profileImagePath}}" alt="User avatar">
             {{/loggedInUser}}
+            {{^loggedInUser}}
+                <p>?</p>
+            {{/loggedInUser}}
         </a>
         <button class="pf-logout" onclick="window.location.href='/login'">
             <b>Logout</b>
