@@ -7,9 +7,30 @@ import uga.menik.csx370.models.Comment;
 import uga.menik.csx370.models.ExpandedPost;
 import uga.menik.csx370.models.FollowableUser;
 import uga.menik.csx370.models.Post;
+import uga.menik.csx370.models.Recipe;
 import uga.menik.csx370.models.User;
 
 public class Utility {
+
+    public static List<Recipe> createSampleRecipes() {
+        List<Recipe> sampleRecipes = new ArrayList<>();
+
+        List<String> sampleIngredients = new ArrayList<>();
+        sampleIngredients.add("3 apples");
+        sampleIngredients.add("2 oranges");
+        sampleIngredients.add("1 banana");
+
+        List<String> sampleDirections = new ArrayList<>();
+        sampleDirections.add("Step 1");
+        sampleDirections.add("Step 2");
+        sampleDirections.add("Step 3");
+
+        sampleRecipes.add(new Recipe(1, null, 1, "test title 1", sampleIngredients, sampleDirections, null, null, null));
+        sampleRecipes.add(new Recipe(2, null, 2, "test title 2", sampleIngredients, sampleDirections, null, null, null));
+        sampleRecipes.add(new Recipe(3, null, 3, "test title 3", sampleIngredients, sampleDirections, null, null, null));
+        
+        return sampleRecipes;
+    }
 
     public static List<FollowableUser> createSampleFollowableUserList() {
         List<FollowableUser> followableUsers = new ArrayList<>();

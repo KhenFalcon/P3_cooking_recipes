@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import uga.menik.csx370.models.Post;
+import uga.menik.csx370.models.Recipe;
 import uga.menik.csx370.models.User;
 import uga.menik.csx370.services.BookmarksService;
 import uga.menik.csx370.services.UserService;
@@ -51,10 +52,9 @@ public class BookmarksController {
         ModelAndView mv = new ModelAndView("posts_page");
 
         // Following lines populate sample data.
-        User user = userService.getLoggedInUser();
 
-        // List<Post> recipes = Utility.createSampleRecipes();
-        // mv.addObject("recipes", recipes);
+        List<Recipe> recipes = Utility.createSampleRecipes();
+        mv.addObject("recipes", recipes);
 
         // If an error occured, you can set the following property with the
         // error message to show the error message to the user.
