@@ -25,7 +25,6 @@ CREATE TABLE IF NOT EXISTS recipes (
     postDate DATETIME NOT NULL,
     userId INT NOT NULL, -- user that posted the recipe. kraggle = 10001
     title CHAR(255) NOT NULL,
-    ingredients TEXT NOT NULL, -- JSON list
     directions TEXT NOT NULL, -- JSON list
     link CHAR(255),
     source CHAR(255),
@@ -70,37 +69,11 @@ CREATE TABLE IF NOT EXISTS importSuccess (
         successful = FALSE OR successAttempt = importAttempts
     )
 );
-
 INSERT INTO importSuccess (importId, successful, importAttempts)
     SELECT 1, FALSE, 0
     WHERE NOT EXISTS (
         SELECT 1 FROM importSuccess WHERE importId = 1
     );
-
--- Create the reviews table.
-CREATE TABLE IF NOT EXISTS reviews (
-    reviewId INT AUTO_INCREMENT,
-    recipeId INT NOT NULL,
-    userId INT NOT NULL,
-    postDate DATETIME NOT NULL,
-    content VARCHAR(255) NOT NULL,
-    rating INT NOT NULL, -- rate out of 5 stars
-
-    PRIMARY KEY (reviewId),
-    FOREIGN KEY (recipeId) REFERENCES recipes(recipeId),
-    FOREIGN KEY (userId) REFERENCES users(userId),
-    CONSTRAINT rating_constraints CHECK (rating >= 1 AND rating <= 5)
-);
-
--- Create follows table.
-CREATE TABLE IF NOT EXISTS follows (
-    followerId INT,
-    followeeId INT,
-
-    PRIMARY KEY (followerId, followeeId),
-    FOREIGN KEY (followerId) REFERENCES users(userId),
-    FOREIGN KEY (followeeId) REFERENCES users(userId)
-);
 
 -- Create bookmarks table.
 CREATE TABLE IF NOT EXISTS bookmarks ( 
@@ -112,11 +85,35 @@ CREATE TABLE IF NOT EXISTS bookmarks (
     FOREIGN KEY (recipeId) REFERENCES recipes(recipeId) 
 );
 
--- Create likes table.
-CREATE TABLE IF NOT EXISTS likes (
+-- Create Ingredients table.
+-- ("onion", "Onions", and "diced onions" should all have the same ingredientId)
+CREATE TABLE IF NOT EXISTS ingredients (
+    ingredientId INT AUTO_INCREMENT,
+    ingredientName CHAR(255) NOT NULL,
+
+    PRIMARY KEY (ingredientId)
+);
+
+-- Create pantryItems table
+CREATE TABLE IF NOT EXISTS pantryItems (
     userId INT,
-    recipeId INT,
-    PRIMARY KEY (userId, recipeId),
+    ingredientId INT,
+    quantity FLOAT,
+    quantityUnit CHAR(255),
+
+    PRIMARY KEY (userId, ingredientId),
     FOREIGN KEY (userId) REFERENCES users(userId),
-    FOREIGN KEY (recipeId) REFERENCES recipes(recipeId) 
+    FOREIGN KEY (ingredientId) REFERENCES ingredients(ingredientId)
+);
+
+-- Create recipeIngredients table
+CREATE TABLE IF NOT EXISTS recipeIngredients (
+    recipeId INT,
+    ingredientId INT,
+    quantity FLOAT,
+    quantityUnit CHAR(255),
+
+    PRIMARY KEY (recipeId, ingredientId),
+    FOREIGN KEY (recipeId) REFERENCES recipes(recipeId),
+    FOREIGN KEY (ingredientId) REFERENCES ingredients(ingredientId)
 );
