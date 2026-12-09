@@ -10,14 +10,20 @@ This project is meant to simulate an archive web application, where users can vi
 
 ## Contributions
 **Provided Code:**
+- The original framework of this project was directly copied from Project 2 (and therefore is either sourced by our own past work or from Professor Sami Menik)
+- All copyright notes made by and for Sami Menik has been maintained in all sections of his code that we have used.
 
 **Mia Martinez:**
 
 **Amy Vu:**
 
 **Joshua Mark:**
-- Created github and README files
-- Worked on front-end
+- Created github and markdown files
+- Created startup (`windows-start.bat` and `unix-start.sh`) files
+- Created `database_setup.sql` and `dataset.csv`
+- Created the logic to automatically import the "starting data" from `dataset.csv` into docker
+- Developed front-end (built from provided code from Project 2)
+- Contributed to utility classes and temporary/starter controller code
 
 **Sophia Park:**
 
