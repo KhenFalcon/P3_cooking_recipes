@@ -1,0 +1,3 @@
+We used BCrypt to create a one-way hash for our users' passwords. This hash is used immediately on the user's login-submission, and is compared to the database's own copy. The user's raw password is never stored in the database or outside of the login-submission-check.
+
+This approach is almost entirely taken from P2's original approach and code. 

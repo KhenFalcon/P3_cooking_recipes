@@ -12,9 +12,13 @@ This project is meant to simulate an archive web application, where users can vi
 **Provided Code:**
 - The original framework of this project was directly copied from Project 2 (and therefore is either sourced by our own past work or from Professor Sami Menik)
 - All copyright notes made by and for Sami Menik has been maintained in all sections of his code that we have used.
-- For personal contributions: "Developed" refers to that contributor to have heavily modified or added to that file or section of code, but was not the original author of it. In the majority of cases the original author will be Sami Menik; in some other cases it will be a different member of Group 25.  
+- The login, registration, and user logic and code was barely changed from Prof. Menik's original work.
+- For personal group contributions (below): "Developed" refers to that contributor to have heavily modified or added to that file or section of code, but was not the original author of it. In the majority of cases the original author will be Sami Menik; in some other cases it will be a different member of Group 25.  
 
 **Mia Martinez:**
+- Created `queries.sql`
+- Created `prelim.txt`, `datasource.txt`, and 
+- Managed Group-Contribution Form
 
 **Amy Vu:**
 - Created new recipe controller and service
@@ -26,16 +30,17 @@ This project is meant to simulate an archive web application, where users can vi
 **Joshua Mark:**
 - Created github and markdown files
 - Created startup (`windows-start.bat` and `unix-start.sh`) files
-- Created `database_setup.sql` and `dataset.csv`
+- Created `ddl.sql` and `dataset.csv`
 - Created the logic to automatically import the "starting data" from `dataset.csv` into docker
 - Created PantryItem, Recipe, and ImportAttempt models
 - Developed home page (front-end)
 - Created new recipe page (front-end)
-- Created pantry page (front-end)
+- Created pantry page (both front-end and back-end)
 - Created various fragments used in other pages (front-end)
 - Contributed to utility classes and temporary/starter controller code
 
 **Sophia Park:**
+- Combined each groups video segments into the final demo video
 
 **Adiva Parisa:**
 
@@ -54,4 +59,6 @@ This project is meant to simulate an archive web application, where users can vi
 
 ## Known Shortcomings:
 1) This project assumes that `dataset.csv` will remain unchanged.
-2) This project makes no attempt to evaluate the SQL tables. If it is missing, it will be added, but if a table has incorrect features or rows, this project will not check for or correct it. 
+2) This project makes no attempt to evaluate the SQL tables. If it is missing, it will be added, but if a table has incorrect features or rows, this project will not check for or correct it.
+3) There is not currently a way to seach for specific recipes. This was originally planned, with a searchbar on the top of the page (front-end code is still there, just commented out). However, we simply ran out of time and was not able to implement this. 
+4) (Perhaps a shortcomming) Originally, the home page was meant to show recipes the user can currently cook with the ingredients in their pantry (hence, why we have a pantry page). Sadly, this was not done in time, and so right now it only shows the most recent recipes that were posted.

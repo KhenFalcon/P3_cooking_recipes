@@ -66,7 +66,7 @@ public final class RecipeDatasetImporter implements ApplicationRunner {
             DataSource dataSource,
             ImporterService importerService,
             @Value("${recipe.dataset.path:dataset.csv}") String datasetPath,
-            @Value("${recipe.database-setup.path:database_setup.sql}") String databaseSetupPath) {
+            @Value("${recipe.database-setup.path:ddl.sql}") String databaseSetupPath) {
         this.dataSource = dataSource;
         this.importerService = importerService;
         this.datasetPath = Path.of(datasetPath);
