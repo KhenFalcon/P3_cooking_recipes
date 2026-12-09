@@ -25,30 +25,56 @@ DELETE FROM bookmarks WHERE userId = ? AND recipeId = ?;
 --- Location: UserService.authenticate()
 --- Webpage: http://localhost:8081/login
 --- Description: Finds the account associated with a username to authenticate the user.
-SELECT * FROM user WHERE username = ?;
+SELECT * FROM users WHERE username = ?;
 
 --- Location: UserService.registerUser()
 --- Webpage: http://localhost:8081/register
 --- Description: Adds a new user account.
-INSERT INTO user (username, password, firstName, lastName) VALUES (?, ?, ?, ?);
+INSERT INTO users (username, password, firstName, lastName) VALUES (?, ?, ?, ?);
 
 --- Location: UserService.getUser()
 --- Webpage: User details used by posts, comments, and profile pages
 --- Description: Gets a user by their userId.
-SELECT * FROM user WHERE userId = ?;
+SELECT * FROM users WHERE userId = ?;
 
 --- Recipe Service Queries ------------------------------------------------------------------------
 --- Location: RecipeService.getHomeRecipes()
 --- Webpage: http://localhost:8081/?page=1
 --- Description: Gets most recent recipes posted on the Homepage. 
-SELECT r.recipeId, r.postDate, r.userId, r.title, r.directions, r.link, r.source, r.ner,
-                       EXISTS (
-                           SELECT 1 FROM bookmarks b
-                           WHERE b.userId = ? AND b.recipeId = r.recipeId
-                       ) AS isBookmarked
-                FROM recipes r
-                ORDER BY r.postDate DESC, r.recipeId DESC
-                LIMIT ? OFFSET ?;
+SELECT r.recipeId, r.postDate, r.userId, u.firstName, u.lastName, r.title, r.directions,
+       r.link, r.source, r.ner,
+       EXISTS (
+           SELECT 1 FROM bookmarks b
+           WHERE b.userId = ? AND b.recipeId = r.recipeId
+       ) AS isBookmarked
+FROM recipes r
+JOIN users u ON u.userId = r.userId
+ORDER BY r.postDate DESC, r.recipeId DESC
+LIMIT ? OFFSET ?;
+
+-- Location: RecipeService.getRecipesByUser()
+-- Webpage: /profile and /profile/{userId}
+-- Description: Gets every recipe posted by one author, newest first.
+SELECT r.recipeId, r.postDate, r.userId, u.firstName, u.lastName, r.title, r.directions,
+       r.link, r.source, r.ner,
+       EXISTS (
+           SELECT 1 FROM bookmarks b
+           WHERE b.userId = ? AND b.recipeId = r.recipeId
+       ) AS isBookmarked
+FROM recipes r
+JOIN users u ON u.userId = r.userId
+WHERE r.userId = ?
+ORDER BY r.postDate DESC, r.recipeId DESC;
+
+-- Location: RecipeService.loadIngredients()
+-- Webpage: /, /bookmarks, /profile/{userId}, /aisearch
+-- Description: Loads the ingredients (with amounts) for the recipes being displayed.
+--              One ? per recipe on the page.
+SELECT ri.recipeId, i.ingredientName, ri.quantity, ri.quantityUnit
+FROM recipeIngredients ri
+JOIN ingredients i ON i.ingredientId = ri.ingredientId
+WHERE ri.recipeId IN (?, ?, ?)
+ORDER BY ri.recipeId, i.ingredientName;
 
 --- Location: RecipeService.createRecipe()
 --- Webpage: http://localhost:8081/p-recipe 
@@ -68,11 +94,13 @@ INSERT INTO ingredients (ingredientName) VALUES (?);
 --- Location: RecipeService.createRecipe()
 --- Webpage:  http://localhost:8081/p-recipe 
 --- Description: Connects the recipe with corresponding ingredients recipe needs. 
-INSERT INTO recipeIngredients (recipeId, ingredientId, quantity, quantityUnit)
-                VALUES (?, ?, ?, ?)
-                ON DUPLICATE KEY UPDATE
-                    quantity = VALUES(quantity),
-                    quantityUnit = VALUES(quantityUnit);
+SELECT r.recipeId, r.postDate, r.userId, u.firstName, u.lastName, r.title, r.directions,
+       r.link, r.source, r.ner
+FROM bookmarks b
+JOIN recipes r ON r.recipeId = b.recipeId
+JOIN users u ON u.userId = r.userId
+WHERE b.userId = ?
+ORDER BY r.postDate DESC, r.recipeId DESC;
 
 --- Location: RecipeService.loadIngredients()
 --- Webpage: http://localhost:8081/, http://localhost:8081/bookmarks, http://localhost:8081/pantry
@@ -83,6 +111,49 @@ SELECT ri.recipeId, i.ingredientName, ri.quantity, ri.quantityUnit
                 WHERE ri.recipeId IN (""" + placeholders + """
                 )
                 ORDER BY ri.recipeId, i.ingredientName
+
+
+---- Pantry Service Queries --------------------------------------------------------
+
+-- Location: PantryService.getPantry()
+-- Webpage: /pantry
+-- Description: Lists the ingredients in a user's pantry, alphabetically.
+SELECT p.userId, p.ingredientId, i.ingredientName, p.quantity, p.quantityUnit
+FROM pantryItems p
+JOIN ingredients i ON i.ingredientId = p.ingredientId
+WHERE p.userId = ?
+ORDER BY i.ingredientName;
+
+-- Location: PantryService.toPantryItem()
+-- Webpage: /pantry (Add to Pantry, posts to /pantry/add)
+-- Description: Looks up an ingredient by name.
+SELECT ingredientId FROM ingredients WHERE ingredientName = ? LIMIT 1;
+
+-- Location: PantryService.insertIngredient()
+-- Webpage: /pantry (Add to Pantry)
+-- Description: Creates the ingredient if the lookup above found nothing.
+INSERT INTO ingredients (ingredientName) VALUES (?);
+
+-- Location: PantryService.addIngredients()
+-- Webpage: /pantry (Add to Pantry, posts to /pantry/add)
+-- Description: Adds an ingredient to the pantry, or updates its amount if already there.
+INSERT INTO pantryItems (userId, ingredientId, quantity, quantityUnit)
+VALUES (?, ?, ?, ?)
+ON DUPLICATE KEY UPDATE
+    quantity = VALUES(quantity),
+    quantityUnit = VALUES(quantityUnit);
+
+-- Location: PantryService.editPantryItem()
+-- Webpage: /pantry (Edit button, posts to /pantry/edit)
+-- Description: Changes the quantity and unit of one pantry item.
+UPDATE pantryItems
+SET quantity = ?, quantityUnit = ?
+WHERE userId = ? AND ingredientId = ?;
+
+-- Location: PantryService.removePantryItem()
+-- Webpage: /pantry (X button, posts to /pantry/remove)
+-- Description: Removes an ingredient from the pantry.
+DELETE FROM pantryItems WHERE userId = ? AND ingredientId = ?;
 
 
 --- Initialization of Data Queries ------------------------------------------------------------------
