@@ -12,17 +12,27 @@ This project is meant to simulate an archive web application, where users can vi
 **Provided Code:**
 - The original framework of this project was directly copied from Project 2 (and therefore is either sourced by our own past work or from Professor Sami Menik)
 - All copyright notes made by and for Sami Menik has been maintained in all sections of his code that we have used.
+- For personal contributions: "Developed" refers to that contributor to have heavily modified or added to that file or section of code, but was not the original author of it. In the majority of cases the original author will be Sami Menik; in some other cases it will be a different member of Group 25.  
 
 **Mia Martinez:**
 
 **Amy Vu:**
+- Created new recipe controller and service
+- Developed bookmark controller and service
+- Developed home page controller and service
+- Implemented recipe stringify and parse methods
+- Contributed to front-end code
 
 **Joshua Mark:**
 - Created github and markdown files
 - Created startup (`windows-start.bat` and `unix-start.sh`) files
 - Created `database_setup.sql` and `dataset.csv`
 - Created the logic to automatically import the "starting data" from `dataset.csv` into docker
-- Developed front-end (built from provided code from Project 2)
+- Created PantryItem, Recipe, and ImportAttempt models
+- Developed home page (front-end)
+- Created new recipe page (front-end)
+- Created pantry page (front-end)
+- Created various fragments used in other pages (front-end)
 - Contributed to utility classes and temporary/starter controller code
 
 **Sophia Park:**
