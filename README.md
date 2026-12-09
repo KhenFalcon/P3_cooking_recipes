@@ -30,7 +30,8 @@ This project is meant to simulate an archive web application, where users can vi
 **Joshua Mark:**
 - Created github and markdown files
 - Created startup (`windows-start.bat` and `unix-start.sh`) files
-- Created `ddl.sql` and `dataset.csv`
+- Created `ddl.sql`, `data.sql,`, and `dataset.csv`
+- Created `security.txt`
 - Created the logic to automatically import the "starting data" from `dataset.csv` into docker
 - Created PantryItem, Recipe, and ImportAttempt models
 - Developed home page (front-end)
@@ -49,6 +50,14 @@ This project is meant to simulate an archive web application, where users can vi
 - Start the webapp. This can be done by running the appropriate `.bat` (windows) or `.sh` (linux) file.
     - If the running the appropriate start file does not work, try opening the file in a text-editor (or IDE) and copy-pasting the command directly into Powershell (this has been a re-occuring problem).  
 
+## Database Credentials:
+### JDBC Connection
+- Database Name: csx370_recipes_db
+- Database Username: root
+- Database Password: mysqlpass
+### Demo Video User Credentials
+- Joshua Mark: (username) "j. doe", (password) "1234"
+
 ## Some Other Notes:
 1) This project uses a local copy of the dataset ["RecipeNLG (cooking recipes dataset)" from kaggle.com](https://www.kaggle.com/datasets/paultimothymooney/recipenlg), HOWEVER, this local copy has been greatly reduced. 
 <br> The original dataset contains several million recipes (over 2 GB of raw data) and storing/managing a dataset of that size prior to it being uploaded into your docker container is not at all logical (and is frankly beyond the scope of this assignment). 
@@ -61,4 +70,4 @@ This project is meant to simulate an archive web application, where users can vi
 1) This project assumes that `dataset.csv` will remain unchanged.
 2) This project makes no attempt to evaluate the SQL tables. If it is missing, it will be added, but if a table has incorrect features or rows, this project will not check for or correct it.
 3) There is not currently a way to seach for specific recipes. This was originally planned, with a searchbar on the top of the page (front-end code is still there, just commented out). However, we simply ran out of time and was not able to implement this. 
-4) (Perhaps a shortcomming) Originally, the home page was meant to show recipes the user can currently cook with the ingredients in their pantry (hence, why we have a pantry page). Sadly, this was not done in time, and so right now it only shows the most recent recipes that were posted.
+4) Originally, the home page was meant to show recipes the user can currently cook with the ingredients in their pantry (hence, why we have a pantry page). Sadly, this was not done in time, and so right now it only shows the most recent recipes that were posted.
