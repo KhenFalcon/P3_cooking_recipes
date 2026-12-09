@@ -4,4 +4,16 @@
     <hr>
     <p> {{ingredients}} </p>
     <p> {{directions}} </p>
+
+    {{^isBookmarked}}
+        <form action="/bookmarks/{{recipeId}}" method="post">
+            <button type="submit">Bookmark</button>
+        </form>
+    {{/isBookmarked}}
+
+    {{#isBookmarked}}
+        <form action="/bookmarks/{{recipeId}}/remove" method="post">
+            <button type="submit">Unbookmark</button>
+        </form>
+    {{/isBookmarked}}
 </div>
