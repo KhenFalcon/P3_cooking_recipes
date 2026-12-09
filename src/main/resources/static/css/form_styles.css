@@ -45,31 +45,13 @@
 }
 
 .i-form-left {
-        grid-column: 1;
-    }
-    .i-form-center {
-        grid-column: 2;
-    }
-    .i-form-right {
-        grid-column: 3;
-    }
-
-.action-button {
-    float: right;
-
-    margin-left: 10pt;
-    padding: 8pt 16pt;
-
-    /* background-color: #657786; */
-    background-color: var(--box-color);;
-    color: var(--action-item-color);
-    border: 1.2pt solid var(--action-item-color);
-    border-radius: 16pt;
-    cursor: pointer;
+    grid-column: 1;
 }
-.action-button:hover {
-    color: var(--highlight-color);
-    border: 1.2pt solid var(--highlight-color);
+.i-form-center {
+    grid-column: 2;
+}
+.i-form-right {
+    grid-column: 3;
 }
 
 .post-form textarea {

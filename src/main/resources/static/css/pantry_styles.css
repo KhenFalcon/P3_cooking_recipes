@@ -4,5 +4,23 @@
 
     padding: 8pt 16pt 8pt 16pt;
     margin: 8pt;
-    margin-top: -16pt;
+}
+
+.pantry-list {
+    display: flex;
+    flex-flow: row wrap;
+    
+    resize: vertical;
+
+    min-height: 25vh;
+    gap: 15pt;
+    
+    * {
+        flex: 1 1 150px;
+        margin: 8pt;
+    }
+}
+
+.add-bottom-padding {
+    padding-bottom: 48px;
 }
