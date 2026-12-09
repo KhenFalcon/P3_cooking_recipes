@@ -5,7 +5,7 @@ This project is meant to simulate an archive web application, where users can vi
 - Mia Martinez
 - Amy Vu
 - Joshua Mark
-- Sophia Park
+- Sasha Park
 - Adiva Parisa
 
 ## Contributions
@@ -39,7 +39,7 @@ This project is meant to simulate an archive web application, where users can vi
 - Created various fragments used in other pages (front-end)
 - Contributed to utility classes and temporary/starter controller code
 
-**Sophia Park:**
+**Sasha Park:**
 - Combined each groups video segments into the final demo video
 
 **Adiva Parisa:**
