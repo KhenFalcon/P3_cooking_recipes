@@ -6,6 +6,20 @@
     /* min-height: 50vh; */
 }
 
+#title-container {
+    display: inline-block;
+    width: calc(100% - 10pt);
+}
+
+.text-field {
+    padding: 5px;
+    padding-left: 7px;
+}
+
+#title-field {
+    width: 100%;
+}
+
 .form-input-grid {
     display: grid;
     grid-template-columns: 48% auto 48%;
@@ -19,14 +33,21 @@
     }
 }
 
+.text-grid {
+    display: grid;
+    grid-template-columns: 50% 15% 35%;
+    gap: 5pt;
+}
+
 .ingredient-input {
     display: grid;
     grid-template-columns: 50% 15% 35%;
 
     gap: 5pt;
     margin-bottom: 10pt;
+}
 
-    .i-form-left {
+.i-form-left {
         grid-column: 1;
     }
     .i-form-center {
@@ -35,11 +56,6 @@
     .i-form-right {
         grid-column: 3;
     }
-    * {
-        padding: 5px;
-        padding-left: 7px;
-    }
-}
 
 .action-button {
     float: right;
@@ -65,6 +81,9 @@
     
     resize: vertical;
     box-sizing: border-box;
+
+    padding: 5px;
+    padding-left: 7px;
 }
 
 .submit-button {
