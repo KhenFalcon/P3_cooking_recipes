@@ -54,4 +54,5 @@ This project is meant to simulate an archive web application, where users can vi
 
 ## Known Shortcomings:
 1) This project assumes that `dataset.csv` will remain unchanged.
-2) This project makes no attempt to evaluate the SQL tables. If it is missing, it will be added, but if a table has incorrect features or rows, this project will not check for or correct it. 
+2) This project makes no attempt to evaluate the SQL tables. If it is missing, it will be added, but if a table has incorrect features or rows, this project will not check for or correct it.
+3) There is not currently a way to seach for specific recipes. This was originally planned, with a searchbar on the top of the page (front-end code is still there, just commented out). However, we simply ran out of time and was not able to implement this. 
