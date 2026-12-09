@@ -42,6 +42,9 @@ This project is meant to simulate an archive web application, where users can vi
 - Contributed to utility classes and temporary/starter controller code
 
 **Sasha Park:**
+- Came up with cooking/recipe ideas during the group discussion
+- Covered Pantry page and compiling process demo videos
+- Checked group members' video contents
 - Combined each groups video segments into the final demo video
 
 **Adiva Parisa:**
@@ -85,6 +88,7 @@ No API key is required. If the AI server is not running, the application will us
 - Joshua Mark: (username) "j. doe", (password) "1234"
 - Mia Martinez Martinez: (username) "mmm05", (password) "lovesickBPmimi27-"
 - Amy Vu: (username) "amyvu", (password) "password"
+- Sasha Park: (username) "sasha1234", (password) "Sasha0818*"
 
 ## Some Other Notes:
 1) This project uses a local copy of the dataset ["RecipeNLG (cooking recipes dataset)" from kaggle.com](https://www.kaggle.com/datasets/paultimothymooney/recipenlg), HOWEVER, this local copy has been greatly reduced. 
@@ -97,7 +101,7 @@ No API key is required. If the AI server is not running, the application will us
 ## Known Shortcomings:
 1) This project assumes that `dataset.csv` will remain unchanged.
 2) This project makes no attempt to evaluate the SQL tables. If it is missing, it will be added, but if a table has incorrect features or rows, this project will not check for or correct it.
-3) 3) The AI Search feature allows users to search for recipes using natural-language descriptions. However, the language model may not accurately interpret more complex requests, such as specific dietary restrictions or ingredient exclusions. The search also falls back to regular keyword matching if the AI model is unavailable.
+3) The AI Search feature allows users to search for recipes using natural-language descriptions. However, the language model may not accurately interpret more complex requests, such as specific dietary restrictions or ingredient exclusions. The search also falls back to regular keyword matching if the AI model is unavailable.
 4) Originally, the home page was meant to show recipes the user can currently cook with the ingredients in their pantry (hence, why we have a pantry page). Sadly, this was not done in time, and so right now it only shows the most recent recipes that were posted.
 
 ## Third-Party Libraries
