@@ -1,10 +1,14 @@
 package uga.menik.csx370.models;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Recipe {
+    private static final DateTimeFormatter POST_DATE_FORMATTER =
+        DateTimeFormatter.ofPattern("MMM d, yyyy, hh:mm a", Locale.ENGLISH);
     /**
      * Primary Key; enforces BSNF, because the other properties are all and only functionally 
      * dependent on this property
@@ -48,7 +52,7 @@ public class Recipe {
      */
     private final boolean isBookmarked;
 
-    public Recipe( int recipeId, LocalDateTime postDate, int userId, String title, List<String> ingredients,
+    public Recipe(int recipeId, LocalDateTime postDate, int userId, String title, List<String> ingredients,
             List<String> directions, String link, String source, List<String> ner) {
         this.recipeId = recipeId;
         this.postDate = postDate;
@@ -180,6 +184,10 @@ public class Recipe {
         return postDate;
     }
 
+    public String getFormattedPostDate() {
+        return postDate == null ? "" : postDate.format(POST_DATE_FORMATTER);
+    }
+
     public int getUserId() {
         return userId;
     }
@@ -189,23 +197,36 @@ public class Recipe {
     }
 
     public List<String> getIngredients() {
-        return List.copyOf(ingredients);
+        return ingredients == null ? List.of() : List.copyOf(ingredients);
     }
 
     public List<String> getDirections() {
-        return List.copyOf(directions);
+        return directions == null ? List.of() : List.copyOf(directions);
     }
 
     public String getLink() {
-        return link;
+        return (link == null || link.isBlank()) ? null : link.strip();
+    }
+
+    public String getFormattedLink() {
+        String clean = getLink();
+        if (clean == null) return null;
+        if (clean.startsWith("http://") || clean.startsWith("https://")) {
+            return clean;
+        }
+        return "https://" + clean;
     }
 
     public String getSource() {
-        return source;
+        return (source == null || source.isBlank()) ? null : source.strip();
     }
 
     public List<String> getNer() {
-        return List.copyOf(ner);
+        return ner == null ? List.of() : List.copyOf(ner);
+    }
+
+    public boolean hasNer() {
+        return ner != null && !ner.isEmpty();
     }
 
     public boolean getIsBookmarked() {

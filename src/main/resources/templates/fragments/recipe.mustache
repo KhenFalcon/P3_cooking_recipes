@@ -1,9 +1,37 @@
 <div class="recipe framed">
     <h1> {{title}} </h1>
-    <p> Posted By: {{userId}}</p>
+    <p class="post-date">
+        Posted By: <a href="/profile/{{userId}}">{{userId}}</a>
+        {{#formattedPostDate}} &bull; {{formattedPostDate}}{{/formattedPostDate}}
+        {{#source}} &bull; Source: {{source}}{{/source}}
+    </p>
+    {{#formattedLink}}
+        <p style="margin-top: 4pt;">
+            <a href="{{formattedLink}}" target="_blank" rel="noopener noreferrer">{{link}}</a>
+        </p>
+    {{/formattedLink}}
     <hr>
-    <p> {{ingredients}} </p>
-    <p> {{directions}} </p>
+
+    <h3>Ingredients</h3>
+    <ul>
+        {{#ingredients}}
+            <li>{{.}}</li>
+        {{/ingredients}}
+    </ul>
+
+    <h3>Directions</h3>
+    {{#directions}}
+        <p>{{.}}</p>
+    {{/directions}}
+
+    {{#hasNer}}
+        <div style="margin: 10pt 0;">
+            <strong>Tags:</strong>
+            {{#ner}}
+                <span style="display: inline-block; background: #eef3f8; border: 0.8pt solid #98b1c6; border-radius: 12pt; padding: 2pt 8pt; margin: 2pt; font-size: 0.85rem;">{{.}}</span>
+            {{/ner}}
+        </div>
+    {{/hasNer}}
 
     {{^isBookmarked}}
         <form action="/bookmarks/{{recipeId}}" method="post">
