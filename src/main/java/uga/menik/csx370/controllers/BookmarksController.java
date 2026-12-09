@@ -74,7 +74,7 @@ public class BookmarksController {
     @PostMapping("/{recipeId}")
     public String addBookmark(@PathVariable("recipeId") String recipeId) {
         bookmarksService.addBookmark(recipeId);
-        return "redirect:/bookmarks";
+        return "redirect:/"; // since "/" is only place to bookmark recipes, stay on that page
     }
 
     /** removes a bookmark for the logged-in user. */
