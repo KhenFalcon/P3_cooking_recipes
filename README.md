@@ -57,6 +57,7 @@ This project is meant to simulate an archive web application, where users can vi
 - Database Password: mysqlpass
 ### Demo Video User Credentials
 - Joshua Mark: (username) "j. doe", (password) "1234"
+- Mia Martinez Martinez: (username) "mmm05", (password) "lovesickBPmimi27-"
 
 ## Some Other Notes:
 1) This project uses a local copy of the dataset ["RecipeNLG (cooking recipes dataset)" from kaggle.com](https://www.kaggle.com/datasets/paultimothymooney/recipenlg), HOWEVER, this local copy has been greatly reduced. 
