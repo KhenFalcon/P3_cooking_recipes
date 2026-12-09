@@ -1,0 +1,44 @@
+1. Index Creation Statements
+
+Defined inside CREATE TABLE recipes in ddl.sql (equivalent standalone statements):
+
+CREATE INDEX idx_recipes_post_date ON recipes (postDate, recipeId);
+CREATE INDEX idx_recipes_user_post_date ON recipes (userId, postDate, recipeId);
+
+
+2. Queries that were affected by the indexes
+
+Query 1: Home Page Chronological Recipe Feed (RecipeService.getHomeRecipes)
+Affected by: idx_recipes_post_date (postDate, recipeId)
+
+SQL:
+SELECT r.recipeId, r.postDate, r.userId, u.firstName, u.lastName, r.title, r.directions, r.link, r.source, r.ner,
+    EXISTS (
+        SELECT 1 FROM bookmarks b
+        WHERE b.userId = 10001 AND b.recipeId = r.recipeId
+    ) AS isBookmarked
+FROM recipes r
+JOIN users u ON u.userId = r.userId
+ORDER BY r.postDate DESC, r.recipeId DESC
+LIMIT 51 OFFSET 0;
+
+- Time consumption BEFORE adding index: 0.03402200 sec
+- Time consumption AFTER adding index:  0.00055500 sec
+
+
+Query 2: User Profile Page Recipes by Author & Date (RecipeService.getRecipesByUser)
+Affected by: idx_recipes_user_post_date (userId, postDate, recipeId)
+
+SQL:
+SELECT r.recipeId, r.postDate, r.userId, u.firstName, u.lastName, r.title, r.directions, r.link, r.source, r.ner,
+    EXISTS (
+        SELECT 1 FROM bookmarks b
+        WHERE b.userId = 10001 AND b.recipeId = r.recipeId
+    ) AS isBookmarked
+FROM recipes r
+JOIN users u ON u.userId = r.userId
+WHERE r.userId = 10002
+ORDER BY r.postDate DESC, r.recipeId DESC;
+
+- Time consumption BEFORE adding index: 0.00895200 sec
+- Time consumption AFTER adding index:  0.00390500 sec
