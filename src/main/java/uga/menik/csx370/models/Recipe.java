@@ -43,6 +43,10 @@ public class Recipe {
      * restriction labels). May need to get parsed/stringified from the database.
      */
     private final List<String> ner;
+    /**
+     * Whether the current logged-in user has bookmarked this recipe
+     */
+    private final boolean isBookmarked;
 
     public Recipe( int recipeId, LocalDateTime postDate, int userId, String title, List<String> ingredients,
             List<String> directions, String link, String source, List<String> ner) {
@@ -55,6 +59,21 @@ public class Recipe {
         this.link = link;
         this.source = source;
         this.ner = ner;
+        this.isBookmarked = false;
+    }
+
+    public Recipe(int recipeId, LocalDateTime postDate, int userId, String title, List<String> ingredients,
+                  List<String> directions, String link, String source, List<String> ner, boolean isBookmarked) {
+        this.recipeId = recipeId;
+        this.postDate = postDate;
+        this.userId = userId;
+        this.title = title;
+        this.ingredients = ingredients;
+        this.directions = directions;
+        this.link = link;
+        this.source = source;
+        this.ner = ner;
+        this.isBookmarked = isBookmarked;
     }
 
     public static List<String> parse(String dbList) {
@@ -187,5 +206,9 @@ public class Recipe {
 
     public List<String> getNer() {
         return List.copyOf(ner);
+    }
+
+    public boolean getIsBookmarked() {
+        return isBookmarked;
     }
 }
