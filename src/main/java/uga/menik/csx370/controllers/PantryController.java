@@ -75,11 +75,72 @@ public class PantryController {
      * @return
      */
     @PostMapping("/add")
-    public String createRecipe(@RequestParam(name = "ingredients[]") String[] ingredients, 
+    public String addIngredients(@RequestParam(name = "ingredients[]") String[] ingredients, 
             @RequestParam(name = "quantities[]") int[] quantities, 
             @RequestParam(name = "units[]") String[] units) {
 
         System.out.println("User is adding ingredients to their pantry: ");
+
+        try {
+            // Redirect the user if the post creation is a success.
+            // postService.createPost(postText);
+            return "redirect:/pantry";
+
+        } catch (Exception e) {
+            // Redirect the user with an error message if there was an error.
+            e.printStackTrace();
+            String message = URLEncoder.encode("Failed to create the post. Please try again.",
+                    StandardCharsets.UTF_8);
+            return "redirect:/?error=" + message;
+        }
+    }
+
+    /**
+     * 
+     * TODO
+     * 
+     * @param ingredients
+     * @param quantities
+     * @param units
+     * @param directions
+     * @return
+     */
+    @PostMapping("/edit")
+    public String editPantryItem(@RequestParam(name = "ingredientId") String ingredientId, 
+            @RequestParam(name = "quantity") String quantity,
+            @RequestParam(name = "quantityUnit") String quantityUnit) {
+
+        System.out.println("User is adding ingredients to their pantry: ");
+
+        try {
+            // Redirect the user if the post creation is a success.
+            // postService.createPost(postText);
+            return "redirect:/pantry";
+
+        } catch (Exception e) {
+            // Redirect the user with an error message if there was an error.
+            e.printStackTrace();
+            String message = URLEncoder.encode("Failed to create the post. Please try again.",
+                    StandardCharsets.UTF_8);
+            return "redirect:/?error=" + message;
+        }
+    }
+
+    /**
+     * TODO:
+     * @param userId
+     * @param ingredientId
+     * @param ingredientName
+     * @param quantity
+     * @param quantityUnit
+     * @return
+     */
+    @PostMapping("/remove")
+    public String removePantryItem(@RequestParam(name = "ingredientId") String ingredientId, 
+            @RequestParam(name = "quantity") String quantity,
+            @RequestParam(name = "quantityUnit") String quantityUnit) {
+
+        System.out.println("User is removing a pantryItem from their pantry: ");
 
         try {
             // Redirect the user if the post creation is a success.
