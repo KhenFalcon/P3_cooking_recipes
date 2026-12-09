@@ -13,10 +13,12 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
-import uga.menik.csx370.models.Post;
-import uga.menik.csx370.services.PostService;
+import uga.menik.csx370.models.Recipe;
+import uga.menik.csx370.models.User;
+import uga.menik.csx370.services.RecipeService;
 import uga.menik.csx370.services.UserService;
 
 /**
@@ -28,16 +30,16 @@ public class ProfileController {
 
     // UserService has user login and registration related functions.
     private final UserService userService;
-    private final PostService postService;
+    private final RecipeService recipeService;
 
     /**
      * See notes in AuthInterceptor.java regarding how this works 
      * through dependency injection and inversion of control.
      */
     @Autowired
-    public ProfileController(UserService userService, PostService postService) {
+    public ProfileController(UserService userService, RecipeService recipeService) {
         this.userService = userService;
-        this.postService = postService;
+        this.recipeService = recipeService;
     }
 
     /**
@@ -45,9 +47,10 @@ public class ProfileController {
      * This serves the webpage that shows posts of the logged in user.
      */
     @GetMapping
-    public ModelAndView profileOfLoggedInUser() {
+    public ModelAndView profileOfLoggedInUser(
+            @RequestParam(name = "error", required = false) String error) {
         System.out.println("User is attempting to view profile of the logged in user.");
-        return profileOfSpecificUser(userService.getLoggedInUser().getUserId());
+        return profileOfSpecificUser(userService.getLoggedInUser().getUserId(), error);
     }
 
     /**
@@ -57,24 +60,28 @@ public class ProfileController {
      * how path variables work.
      */
     @GetMapping("/{userId}")
-    public ModelAndView profileOfSpecificUser(@PathVariable("userId") String userId) {
+    public ModelAndView profileOfSpecificUser(
+            @PathVariable("userId") String userId,
+            @RequestParam(name = "error", required = false) String error) {
         System.out.println("User is attempting to view profile: " + userId);
         
         // See notes on ModelAndView in BookmarksController.java.
         ModelAndView mv = new ModelAndView("posts_page");
-
+        User loggedInUser = userService.getLoggedInUser();
 
         // Following line populates sample data.
         // You should replace it with actual data from the database.
+        List<Recipe> recipes = List.of();
+        String errorMessage = error;
         try {
-            List<Post> posts = postService.postsFromCurrentUser(Integer.valueOf(userId));
-            // getting posts from specified user when passing in userId as argument
-            // works for both currentUser and specific user
-            mv.addObject("posts", posts);
+            int authorUserId = Integer.parseInt(userId);
+            recipes = recipeService.getRecipesByUser(loggedInUser.getUserId(), authorUserId);
+        } catch (NumberFormatException e) {
+            errorMessage = "Invalid user ID.";
         } catch (SQLException e) {
             e.printStackTrace();
+            errorMessage = "Failed to load user recipes.";
         }
-        
 
         // If an error occured, you can set the following property with the
         // error message to show the error message to the user.
@@ -84,6 +91,11 @@ public class ProfileController {
         // Enable the following line if you want to show no content message.
         // Do that if your content list is empty.
         // mv.addObject("isNoContent", true);
+
+        mv.addObject("recipes", recipes);
+        mv.addObject("isNoContent", recipes.isEmpty());
+        mv.addObject("errorMessage", errorMessage);
+        mv.addObject("loggedInUser", loggedInUser);
         
         return mv;
     }
