@@ -32,6 +32,8 @@ CREATE TABLE IF NOT EXISTS recipes (
 
     PRIMARY KEY (recipeId),
     FOREIGN KEY (userId) REFERENCES users(userId)
+    INDEX idx_recipes_post_date (postDate, recipeId),
+    INDEX idx_recipes_user_post_date (userId, postDate, recipeId)
 );
 
 -- This is used as a fingerprint/checksum check for partial uploads and avoiding duplicates
