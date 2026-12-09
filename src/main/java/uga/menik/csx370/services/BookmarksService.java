@@ -39,9 +39,10 @@ public class BookmarksService {
      */
     public List<Recipe> getRecipes(String userId) throws SQLException {
         final String recipesSql = """
-                SELECT r.recipeId, r.postDate, r.userId, r.title, r.directions, r.link, r.source, r.ner
+                SELECT r.recipeId, r.postDate, r.userId, u.firstName, u.lastName, r.title, r.directions, r.link, r.source, r.ner
                 FROM bookmarks b
                 JOIN recipes r ON r.recipeId = b.recipeId
+                JOIN users u ON u.userId = r.userId
                 WHERE b.userId = ?
                 ORDER BY r.postDate DESC, r.recipeId DESC
                 """;
@@ -79,6 +80,7 @@ public class BookmarksService {
                                 recipeId,
                                 rs.getTimestamp("postDate").toLocalDateTime(),
                                 rs.getInt("userId"),
+                                rs.getString("firstName") + " " + rs.getString("lastName"),
                                 rs.getString("title"),
                                 ingredientsByRecipe.getOrDefault(recipeId, List.of()),
                                 Recipe.parse(rs.getString("directions")),

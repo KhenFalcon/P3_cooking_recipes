@@ -46,12 +46,13 @@ public class RecipeService {
         int offset = (Math.max(1, page) - 1) * HOME_RECIPE_LIMIT;
 
         final String recipesSql = """
-                SELECT r.recipeId, r.postDate, r.userId, r.title, r.directions, r.link, r.source, r.ner,
+                SELECT r.recipeId, r.postDate, r.userId, u.firstName, u.lastName, r.title, r.directions, r.link, r.source, r.ner,
                        EXISTS (
                            SELECT 1 FROM bookmarks b
                            WHERE b.userId = ? AND b.recipeId = r.recipeId
                        ) AS isBookmarked
                 FROM recipes r
+                JOIN users u ON u.userId = r.userId
                 ORDER BY r.postDate DESC, r.recipeId DESC
                 LIMIT ? OFFSET ?
                 """;
@@ -63,49 +64,7 @@ public class RecipeService {
             stmt.setInt(2, HOME_RECIPE_LIMIT + 1);
             stmt.setInt(3, offset);
 
-            List<Integer> recipeIds = new ArrayList<>();
-            List<Object[]> rows = new ArrayList<>();
-
-            try (ResultSet rs = stmt.executeQuery()) {
-                while (rs.next()) {
-                    int recipeId = rs.getInt("recipeId");
-                    recipeIds.add(recipeId);
-                    rows.add(new Object[] {
-                            recipeId,
-                            rs.getTimestamp("postDate"),
-                            rs.getInt("userId"),
-                            rs.getString("title"),
-                            rs.getString("directions"),
-                            rs.getString("link"),
-                            rs.getString("source"),
-                            rs.getString("ner"),
-                            rs.getBoolean("isBookmarked")
-                    });
-                }
-            }
-
-            if (rows.isEmpty()) return List.of();
-
-            Map<Integer, List<String>> ingredientsByRecipe = loadIngredients(conn, recipeIds);
-            List<Recipe> recipes = new ArrayList<>(rows.size());
-
-            for (Object[] row : rows) {
-                int recipeId = (int) row[0];
-                Timestamp ts = (Timestamp) row[1];
-                recipes.add(new Recipe(
-                        recipeId,
-                        ts != null ? ts.toLocalDateTime() : null,
-                        (int) row[2],
-                        (String) row[3],
-                        ingredientsByRecipe.getOrDefault(recipeId, List.of()),
-                        Recipe.parse((String) row[4]),
-                        (String) row[5],
-                        (String) row[6],
-                        Recipe.parse((String) row[7]),
-                        (boolean) row[8]));
-            }
-
-            return recipes;
+            return executeRecipeQuery(conn, stmt);
         }
     }
 
@@ -114,12 +73,13 @@ public class RecipeService {
      */
     public List<Recipe> getRecipesByUser(String currentUserId, int authorUserId) throws SQLException {
         final String userRecipesSql = """
-                SELECT r.recipeId, r.postDate, r.userId, r.title, r.directions, r.link, r.source, r.ner,
+                SELECT r.recipeId, r.postDate, r.userId, u.firstName, u.lastName, r.title, r.directions, r.link, r.source, r.ner,
                        EXISTS (
                            SELECT 1 FROM bookmarks b
                            WHERE b.userId = ? AND b.recipeId = r.recipeId
                        ) AS isBookmarked
                 FROM recipes r
+                JOIN users u ON u.userId = r.userId
                 WHERE r.userId = ?
                 ORDER BY r.postDate DESC, r.recipeId DESC
                 """;
@@ -144,6 +104,7 @@ public class RecipeService {
                         recipeId,
                         rs.getTimestamp("postDate"),
                         rs.getInt("userId"),
+                        rs.getString("firstName") + " " + rs.getString("lastName"),
                         rs.getString("title"),
                         rs.getString("directions"),
                         rs.getString("link"),
@@ -167,12 +128,13 @@ public class RecipeService {
                     ts != null ? ts.toLocalDateTime() : null,
                     (int) row[2],
                     (String) row[3],
+                    (String) row[4],
                     ingredientsByRecipe.getOrDefault(recipeId, List.of()),
-                    Recipe.parse((String) row[4]),
-                    (String) row[5],
+                    Recipe.parse((String) row[5]),
                     (String) row[6],
-                    Recipe.parse((String) row[7]),
-                    (boolean) row[8]));
+                    (String) row[7],
+                    Recipe.parse((String) row[8]),
+                    (boolean) row[9]));
         }
 
         return recipes;
