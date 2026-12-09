@@ -1,17 +1,36 @@
 <div class="container">
     <!-- Pantry Section -->
-    <div class="container header-block">
-        <h1>My Pantry</h1>
-        <button type=button>Add Ingredient</button> 
-    </div>
+    
     <div class="framed">
-        {{#pantry}}
-            <div class="pantry-list">
-                {{> fragments/pantry}}
+        <h1>My Pantry</h1>
+        <div class="pantry-list">
+            {{#pantry}}
+                    {{> fragments/pantry}}
+                    {{> fragments/pantry}}
+                    {{> fragments/pantry}}
+            {{/pantry}}
+            {{^pantry}}
+                <p>We are having trouble connecting to your pantry :(</p>
+            {{/pantry}}
+        </div>
+    </div>
+    <div class="framed add-bottom-padding">
+        <form class="post-form" method="post" action="/pantry/add">
+            <div class="container header-block">
+                <h2>Add ingredients</h2>
+                <button type=submit class="action-button submit-button">Add to Pantry</button> 
             </div>
-        {{/pantry}}
-        {{^pantry}}
-            <p>We are having trouble connecting to your pantry :(</p>
-        {{/pantry}}
+
+            <div class="text-grid">
+                <span class="i-form-left">Ingredients</span>
+                <span class="i-form-center">QTY</span>
+                <span class="i-form-right">Units</span>
+            </div>
+            
+            {{> fragments/new_ingredient_input}}
+
+            <button type="button" class="action-button ingredient-button" onclick="removeIngredient()"> Remove Ingredient </button>
+            <button type="button" class="action-button ingredient-button" onclick="addIngredient()"> Add Ingredient </button>
+        </form>
     </div>
 </div>

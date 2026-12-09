@@ -1,4 +1,11 @@
-<div>
+<div class="item-framed"
+        data-user-id="{{userId}}"
+        data-ingredient-id="{{ingredientId}}"
+        data-ingredient-name="{{ingredientName}}"
+        data-quantity="{{quantity}}"
+        data-quantity-unit="{{quantityUnit}}">
     <h3>{{ingredientName}}</h3>
-    <span> {{quantity}} {{quantityUnit}} </span>
+    <span class="pantry-quantity"> {{quantity}} {{quantityUnit}} </span>
+    <button class="pantry-edit-button" type="button" onclick="toEditForm(event, this)">Edit</button>
+    <button class="pantry-remove-button" type="button" onclick="removeItem(this)">X</button>
 </div>

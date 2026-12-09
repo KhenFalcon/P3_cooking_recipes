@@ -20,6 +20,7 @@ body {
     padding: 0;
     min-height: 100vh;
 }
+
 nav {
     background: var(--box-color);
     padding: 16pt 0;
@@ -35,10 +36,29 @@ nav a {
 nav a:hover {
     color: var(--highlight-color);
 }
+
+.action-button {
+    float: right;
+
+    margin-left: 10pt;
+    padding: 8pt 16pt;
+
+    /* background-color: #657786; */
+    background-color: var(--box-color);;
+    color: var(--action-item-color);
+    border: 1.2pt solid var(--action-item-color);
+    border-radius: 16pt;
+    cursor: pointer;
+}
+.action-button:hover {
+    color: var(--highlight-color);
+    border: 1.2pt solid var(--highlight-color);
+}
+
 .framed {
     border: 0.8pt solid var(--frame-color);
     border-radius: 4pt;
-    padding: 8pt 16pt 8pt 16pt;
+    padding: 0pt 16pt 16pt 16pt;
     margin: 8pt;
 }
 

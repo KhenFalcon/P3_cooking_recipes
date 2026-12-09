@@ -1,8 +1,46 @@
+.add-bottom-padding {
+    padding-bottom: 48px;
+}
+
 .header-block {
     display: flex;
     justify-content: space-between;
 
     padding: 8pt 16pt 8pt 16pt;
     margin: 8pt;
-    margin-top: -16pt;
+}
+
+.item-framed {
+    flex: 1 1 150px;
+
+    border: 0.8pt solid var(--frame-color);
+    border-radius: 8pt;
+    padding: 8pt;
+    padding-top: 0pt;
+    margin: 8pt;
+
+}
+
+.pantry-list {
+    display: flex;
+    flex-flow: row wrap;
+    
+    resize: vertical;
+
+    min-height: 25vh;
+    gap: 15pt;
+}
+
+.pantry-edit-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 4pt;
+}
+
+.pantry-edit-form input[name="quantity"] {
+    width: 5em;
+}
+
+.pantry-edit-form input[name="quantityUnit"] {
+    width: 6em;
 }
