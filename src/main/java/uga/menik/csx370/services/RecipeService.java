@@ -109,6 +109,75 @@ public class RecipeService {
         }
     }
 
+    /**
+     * Gets all recipes posted by a specific user, newest first.
+     */
+    public List<Recipe> getRecipesByUser(String currentUserId, int authorUserId) throws SQLException {
+        final String userRecipesSql = """
+                SELECT r.recipeId, r.postDate, r.userId, r.title, r.directions, r.link, r.source, r.ner,
+                       EXISTS (
+                           SELECT 1 FROM bookmarks b
+                           WHERE b.userId = ? AND b.recipeId = r.recipeId
+                       ) AS isBookmarked
+                FROM recipes r
+                WHERE r.userId = ?
+                ORDER BY r.postDate DESC, r.recipeId DESC
+                """;
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(userRecipesSql)) {
+            stmt.setString(1, currentUserId);
+            stmt.setInt(2, authorUserId);
+            return executeRecipeQuery(conn, stmt);
+        }
+    }
+
+    private List<Recipe> executeRecipeQuery(Connection conn, PreparedStatement stmt) throws SQLException {
+        List<Object[]> rows = new ArrayList<>();
+        List<Integer> recipeIds = new ArrayList<>();
+
+        try (ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                int recipeId = rs.getInt("recipeId");
+                recipeIds.add(recipeId);
+                rows.add(new Object[] {
+                        recipeId,
+                        rs.getTimestamp("postDate"),
+                        rs.getInt("userId"),
+                        rs.getString("title"),
+                        rs.getString("directions"),
+                        rs.getString("link"),
+                        rs.getString("source"),
+                        rs.getString("ner"),
+                        rs.getBoolean("isBookmarked")
+                });
+            }
+        }
+
+        Map<Integer, List<String>> ingredientsByRecipe = recipeIds.isEmpty()
+                ? Map.of()
+                : loadIngredients(conn, recipeIds);
+
+        List<Recipe> recipes = new ArrayList<>(rows.size());
+        for (Object[] row : rows) {
+            int recipeId = (int) row[0];
+            java.sql.Timestamp ts = (java.sql.Timestamp) row[1];
+            recipes.add(new Recipe(
+                    recipeId,
+                    ts != null ? ts.toLocalDateTime() : null,
+                    (int) row[2],
+                    (String) row[3],
+                    ingredientsByRecipe.getOrDefault(recipeId, List.of()),
+                    Recipe.parse((String) row[4]),
+                    (String) row[5],
+                    (String) row[6],
+                    Recipe.parse((String) row[7]),
+                    (boolean) row[8]));
+        }
+
+        return recipes;
+    }
+
     public int createRecipe(
             int userId,
             String title,
