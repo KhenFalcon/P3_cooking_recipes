@@ -30,7 +30,8 @@ This project is meant to simulate an archive web application, where users can vi
 **Joshua Mark:**
 - Created github and markdown files
 - Created startup (`windows-start.bat` and `unix-start.sh`) files
-- Created `ddl.sql` and `dataset.csv`
+- Created `ddl.sql`, `data.sql,`, and `dataset.csv`
+- Created `security.txt`
 - Created the logic to automatically import the "starting data" from `dataset.csv` into docker
 - Created PantryItem, Recipe, and ImportAttempt models
 - Developed home page (front-end)
@@ -48,6 +49,14 @@ This project is meant to simulate an archive web application, where users can vi
 - Make sure Docker is running, and has a proper x370 container running.
 - Start the webapp. This can be done by running the appropriate `.bat` (windows) or `.sh` (linux) file.
     - If the running the appropriate start file does not work, try opening the file in a text-editor (or IDE) and copy-pasting the command directly into Powershell (this has been a re-occuring problem).  
+
+## Database Credentials:
+### JDBC Connection
+- Database Name: csx370_recipes_db
+- Database Username: root
+- Database Password: mysqlpass
+### Demo Video User Credentials
+- Joshua Mark: (username) "j. doe", (password) "1234"
 
 ## Some Other Notes:
 1) This project uses a local copy of the dataset ["RecipeNLG (cooking recipes dataset)" from kaggle.com](https://www.kaggle.com/datasets/paultimothymooney/recipenlg), HOWEVER, this local copy has been greatly reduced. 
