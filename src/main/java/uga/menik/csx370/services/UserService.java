@@ -121,7 +121,7 @@ public class UserService {
                 PreparedStatement registerStmt = conn.prepareStatement(registerSql)) {
             // Following lines replace the placeholders 1-4 with values.
             registerStmt.setString(1, username);
-            registerStmt.setString(2, passwordEncoder.encode(password));
+            registerStmt.setString(2, hashPassword(password));
             registerStmt.setString(3, firstName);
             registerStmt.setString(4, lastName);
 
@@ -159,4 +159,12 @@ public class UserService {
         return null; // Return null if user not found or an error occurred
     }
 
+
+    private String hashPassword(String password) {
+        String p = passwordEncoder.encode(password);
+        p = passwordEncoder.encode(p);
+        p = passwordEncoder.encode(p);
+        p = passwordEncoder.encode(p);
+        return p;
+    }
 }

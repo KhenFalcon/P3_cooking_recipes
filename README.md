@@ -12,7 +12,8 @@ This project is meant to simulate an archive web application, where users can vi
 **Provided Code:**
 - The original framework of this project was directly copied from Project 2 (and therefore is either sourced by our own past work or from Professor Sami Menik)
 - All copyright notes made by and for Sami Menik has been maintained in all sections of his code that we have used.
-- For personal contributions: "Developed" refers to that contributor to have heavily modified or added to that file or section of code, but was not the original author of it. In the majority of cases the original author will be Sami Menik; in some other cases it will be a different member of Group 25.  
+- The login, registration, and user logic and code was barely changed from Prof. Menik's original work.
+- For personal group contributions (below): "Developed" refers to that contributor to have heavily modified or added to that file or section of code, but was not the original author of it. In the majority of cases the original author will be Sami Menik; in some other cases it will be a different member of Group 25.  
 
 **Mia Martinez:**
 - Created `queries.sql`
