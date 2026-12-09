@@ -1,0 +1,14 @@
+Link to dataset: https://www.kaggle.com/datasets/paultimothymooney/recipenlg 
+
+Size: 2,231,142
+
+Columns:
+- title: name of the recipe provided 
+- ingredients: stores string of exact measurements needed of each ingredient for recipe
+- directions: provides the directions of the recipe 
+- link: provides a link to the recipe
+- source: identifies where each recipe came from 
+- NER: returns simple ingredient list without exact measurements 
+
+NOTE: The datasource was significantly reduced as it takes a lot of time to upload the entire dataset into docker (dataset is over 2GB in size). The dataset was reduced to 1,500 entries. 
+
