@@ -4,8 +4,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Timestamp;
+import java.sql.Types;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -18,6 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import uga.menik.csx370.models.Recipe;
+import uga.menik.csx370.utility.RecipeDatasetImportUtils;
 
 @Service
 public class RecipeService {
@@ -28,6 +33,10 @@ public class RecipeService {
     @Autowired
     public RecipeService(DataSource dataSource) {
         this.dataSource = dataSource;
+    }
+
+    public List<Recipe> getHomeRecipes(String currentUserId) throws SQLException {
+        return getHomeRecipes(currentUserId, 1);
     }
 
     /**
@@ -100,6 +109,125 @@ public class RecipeService {
         }
     }
 
+    public int createRecipe(
+            int userId,
+            String title,
+            String[] ingredients,
+            double[] quantities,
+            String[] units,
+            String directions,
+            String ner,
+            String source,
+            String link) throws SQLException {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Recipe title is required.");
+        }
+        if (ingredients == null || ingredients.length == 0) {
+            throw new IllegalArgumentException("At least one ingredient is required.");
+        }
+
+        List<String> directionSteps = splitLines(directions);
+        if (directionSteps.isEmpty()) {
+            throw new IllegalArgumentException("Recipe directions are required.");
+        }
+
+        List<String> nerTags = splitCommaList(ner);
+        String directionsJson = Recipe.stringify(directionSteps);
+        String nerJson = nerTags.isEmpty() ? null : Recipe.stringify(nerTags);
+
+        final String insertRecipeSql = """
+                INSERT INTO recipes (postDate, userId, title, directions, link, source, ner)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """;
+        final String selectIngredientsSql = "SELECT ingredientId, ingredientName FROM ingredients";
+        final String insertIngredientSql = "INSERT INTO ingredients (ingredientName) VALUES (?)";
+        final String insertRecipeIngredientSql = """
+                INSERT INTO recipeIngredients (recipeId, ingredientId, quantity, quantityUnit)
+                VALUES (?, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE
+                    quantity = VALUES(quantity),
+                    quantityUnit = VALUES(quantityUnit)
+                """;
+
+        try (Connection conn = dataSource.getConnection()) {
+            conn.setAutoCommit(false);
+            try {
+                int recipeId;
+                try (PreparedStatement stmt = conn.prepareStatement(insertRecipeSql, Statement.RETURN_GENERATED_KEYS)) {
+                    stmt.setTimestamp(1, Timestamp.valueOf(LocalDateTime.now()));
+                    stmt.setInt(2, userId);
+                    stmt.setString(3, title.strip());
+                    stmt.setString(4, directionsJson);
+                    setNullableString(stmt, 5, link);
+                    setNullableString(stmt, 6, source);
+                    setNullableString(stmt, 7, nerJson);
+                    stmt.executeUpdate();
+
+                    try (ResultSet keys = stmt.getGeneratedKeys()) {
+                        if (!keys.next()) {
+                            throw new SQLException("Failed to retrieve generated recipeId.");
+                        }
+                        recipeId = keys.getInt(1);
+                    }
+                }
+
+                Map<String, Integer> existingIngredients = new HashMap<>();
+                try (PreparedStatement stmt = conn.prepareStatement(selectIngredientsSql);
+                     ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        existingIngredients.putIfAbsent(
+                                RecipeDatasetImportUtils.normalizeIngredientName(rs.getString("ingredientName")),
+                                rs.getInt("ingredientId"));
+                    }
+                }
+
+                try (PreparedStatement insertIngStmt = conn.prepareStatement(insertIngredientSql, Statement.RETURN_GENERATED_KEYS);
+                     PreparedStatement linkIngStmt = conn.prepareStatement(insertRecipeIngredientSql)) {
+
+                    for (int i = 0; i < ingredients.length; i++) {
+                        String rawName = ingredients[i] == null ? "" : ingredients[i].strip();
+                        if (rawName.isEmpty()) {
+                            continue;
+                        }
+
+                        String normalizedKey = RecipeDatasetImportUtils.normalizeIngredientName(rawName);
+                        Integer ingredientId = existingIngredients.get(normalizedKey);
+                        if (ingredientId == null) {
+                            insertIngStmt.setString(1, rawName);
+                            insertIngStmt.executeUpdate();
+                            try (ResultSet keys = insertIngStmt.getGeneratedKeys()) {
+                                if (!keys.next()) {
+                                    throw new SQLException("Failed to retrieve generated ingredientId.");
+                                }
+                                ingredientId = keys.getInt(1);
+                            }
+                            existingIngredients.put(normalizedKey, ingredientId);
+                        }
+
+                        linkIngStmt.setInt(1, recipeId);
+                        linkIngStmt.setInt(2, ingredientId);
+                        if (quantities != null && i < quantities.length) {
+                            linkIngStmt.setDouble(3, quantities[i]);
+                        } else {
+                            linkIngStmt.setNull(3, Types.FLOAT);
+                        }
+                        String unit = (units != null && i < units.length) ? units[i] : null;
+                        setNullableString(linkIngStmt, 4, unit);
+                        linkIngStmt.executeUpdate();
+                    }
+                }
+
+                conn.commit();
+                return recipeId;
+            } catch (SQLException | RuntimeException e) {
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(true);
+            }
+        }
+    }
+
     private Map<Integer, List<String>> loadIngredients(Connection conn, List<Integer> recipeIds) throws SQLException {
         String placeholders = String.join(", ", Collections.nCopies(recipeIds.size(), "?"));
         String ingredientsSql = """
@@ -141,5 +269,33 @@ public class RecipeService {
         }
         text.add(name);
         return text.toString();
+    }
+
+    private static List<String> splitLines(String text) {
+        if (text == null || text.isBlank()) {
+            return List.of();
+        }
+        return Arrays.stream(text.split("\\R"))
+                .map(String::strip)
+                .filter(line -> !line.isEmpty())
+                .toList();
+    }
+
+    private static List<String> splitCommaList(String text) {
+        if (text == null || text.isBlank()) {
+            return List.of();
+        }
+        return Arrays.stream(text.split(","))
+                .map(String::strip)
+                .filter(tag -> !tag.isEmpty())
+                .toList();
+    }
+
+    private static void setNullableString(PreparedStatement stmt, int index, String value) throws SQLException {
+        if (value == null || value.isBlank()) {
+            stmt.setNull(index, Types.VARCHAR);
+        } else {
+            stmt.setString(index, value.strip());
+        }
     }
 }
