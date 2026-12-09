@@ -64,16 +64,10 @@ This project is meant to simulate an archive web application, where users can vi
 The AI Search feature uses Qwen2.5 through llama.cpp and runs locally using Docker.
 
 1. For the first-time setup, run:
-
-   ```bash
    docker run --name recipe-ai -p 127.0.0.1:8090:8090 ghcr.io/ggml-org/llama.cpp:server -hf Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M --host 0.0.0.0 --port 8090 --alias recipe-ai
-   ```
 
 2. For future startups, simply run:
-
-   ```bash
    docker start recipe-ai
-   ```
 
 3. Once the model is loaded, start the web application normally and navigate to the AI Search page.
 
@@ -89,6 +83,7 @@ No API key is required. If the AI server is not running, the application will us
 - Mia Martinez Martinez: (username) "mmm05", (password) "lovesickBPmimi27-"
 - Amy Vu: (username) "amyvu", (password) "password"
 - Sasha Park: (username) "sasha1234", (password) "Sasha0818*"
+- Adiva Parisa: (username) "arainbowg", (password) "Wicked1993"
 
 ## Some Other Notes:
 1) This project uses a local copy of the dataset ["RecipeNLG (cooking recipes dataset)" from kaggle.com](https://www.kaggle.com/datasets/paultimothymooney/recipenlg), HOWEVER, this local copy has been greatly reduced. 
