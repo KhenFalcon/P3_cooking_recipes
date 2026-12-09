@@ -11,16 +11,19 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
+import uga.menik.csx370.services.RecipeService;
 import uga.menik.csx370.services.UserService;
 
 @Controller
-@RequestMapping("/newrecipe")
+@RequestMapping({"/p-recipe", "/newrecipe"})
 public class NewRecipeController {
 
+    private final RecipeService recipeService;
     private final UserService userService;
 
     @Autowired
-    public NewRecipeController(UserService userService) {
+    public NewRecipeController(RecipeService recipeService, UserService userService) {
+        this.recipeService = recipeService;
         this.userService = userService;
     }
 
@@ -57,23 +60,29 @@ public class NewRecipeController {
      * @return
      */
     @PostMapping("/postrecipe")
-    public String createRecipe(@RequestParam(name="title") String title,
-            @RequestParam(name = "ingredients[]") String[] ingredients, 
-            @RequestParam(name = "quantities[]") int[] quantities, 
+    public String createRecipe(
+            @RequestParam(name="title") String title,
+            @RequestParam(name = "ingredients[]") String[] ingredients,
+            @RequestParam(name = "quantities[]") double[] quantities,
             @RequestParam(name = "units[]") String[] units,
-            @RequestParam(name = "directs") String directions) {
+            @RequestParam(name = "directs") String directions,
+            @RequestParam(name = "ner", required = false) String ner,
+            @RequestParam(name = "src", required = false) String source,
+            @RequestParam(name = "link", required = false) String link) {
 
         System.out.println("User is creating recipe: ");
 
         try {
             // Redirect the user if the post creation is a success.
             // postService.createPost(postText);
+            int userId = Integer.parseInt(userService.getLoggedInUser().getUserId());
+            recipeService.createRecipe(userId, title, ingredients, quantities, units, directions, ner, source, link);
             return "redirect:/newrecipe";
 
         } catch (Exception e) {
             // Redirect the user with an error message if there was an error.
             e.printStackTrace();
-            String message = URLEncoder.encode("Failed to create the post. Please try again.",
+            String message = URLEncoder.encode("Failed to create the post. Please check your inputs and try again.",
                     StandardCharsets.UTF_8);
             return "redirect:/?error=" + message;
         }
