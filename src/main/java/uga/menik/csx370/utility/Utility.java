@@ -6,6 +6,7 @@ import java.util.List;
 import uga.menik.csx370.models.Comment;
 import uga.menik.csx370.models.ExpandedPost;
 import uga.menik.csx370.models.FollowableUser;
+import uga.menik.csx370.models.PantryItem;
 import uga.menik.csx370.models.Post;
 import uga.menik.csx370.models.Recipe;
 import uga.menik.csx370.models.User;
@@ -30,6 +31,16 @@ public class Utility {
         sampleRecipes.add(new Recipe(3, null, 3, "test title 3", sampleIngredients, sampleDirections, null, null, null));
         
         return sampleRecipes;
+    }
+
+    public static List<PantryItem> createSamplePantryItems(int userId) {
+        List<PantryItem> samplePantryItems = new ArrayList<>();
+        samplePantryItems.add(new PantryItem(userId, 1, "All-purpose flour", 2.0f, "cups"));
+        samplePantryItems.add(new PantryItem(userId, 2, "Granulated sugar", 1.0f, "cup"));
+        samplePantryItems.add(new PantryItem(userId, 3, "Olive oil", 0.5f, "cup"));
+        samplePantryItems.add(new PantryItem(userId, 4, "Eggs", 6.0f, "whole"));
+        samplePantryItems.add(new PantryItem(userId, 5, "Salt", 0.25f, "tsp"));
+        return samplePantryItems;
     }
 
     public static List<FollowableUser> createSampleFollowableUserList() {
