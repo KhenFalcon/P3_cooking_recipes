@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS recipes (
     ner TEXT, -- JSON list
 
     PRIMARY KEY (recipeId),
-    FOREIGN KEY (userId) REFERENCES users(userId)
+    FOREIGN KEY (userId) REFERENCES users(userId),
     INDEX idx_recipes_post_date (postDate, recipeId),
     INDEX idx_recipes_user_post_date (userId, postDate, recipeId)
 );
