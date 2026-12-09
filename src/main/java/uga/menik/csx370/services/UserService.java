@@ -161,10 +161,6 @@ public class UserService {
 
 
     private String hashPassword(String password) {
-        String p = passwordEncoder.encode(password);
-        p = passwordEncoder.encode(p);
-        p = passwordEncoder.encode(p);
-        p = passwordEncoder.encode(p);
-        return p;
+        return passwordEncoder.encode(password);
     }
 }
