@@ -1,0 +1,9 @@
+<div class="container">
+    <!-- Pantry Section -->
+    {{#pantry}}
+        {{> fragments/pantry}}
+    {{/pantry}}
+    {{^pantry}}
+        <p>We are having trouble connecting to your pantry :(</p>
+    {{/pantry}}
+</div>
