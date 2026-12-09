@@ -58,8 +58,7 @@ CREATE TABLE IF NOT EXISTS importSuccess (
     CONSTRAINT import_success_singleton CHECK (importId = 1),
     CONSTRAINT import_success_state CHECK (
         (successAttempt IS NULL AND successAttemptTime IS NULL)
-        OR (
-            successAttempt IS NOT NULL
+        OR ( successAttempt IS NOT NULL
             AND successAttemptTime IS NOT NULL
             AND successAttempt > 0
             AND successAttempt <= importAttempts
