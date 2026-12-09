@@ -23,7 +23,7 @@
 
     border-radius: 10px; 
 
-    background-color: red;
+    background-color: var(--button-action-color);
     color: white;
 }
 
