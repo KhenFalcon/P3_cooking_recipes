@@ -1,0 +1,8 @@
+.header-block {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 8pt 16pt 8pt 16pt;
+    margin: 8pt;
+    margin-top: -16pt;
+}

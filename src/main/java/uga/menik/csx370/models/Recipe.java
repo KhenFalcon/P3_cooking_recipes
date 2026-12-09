@@ -77,7 +77,6 @@ public class Recipe {
     }
 
     public static List<String> parse(String dbList) {
-        // TODO: parse the string from the database (ingredients, directions, etc.) into a List<String>
         // Consider importing json package if applicable
 
         List<String> result = new ArrayList<>();
@@ -134,8 +133,6 @@ public class Recipe {
     }
 
     public static String stringify(List<String> list) {
-        // TODO: stringify the List<String> (ingredients, directions, etc.) into a string in the same format as in the DB.
-
         StringBuilder sb = new StringBuilder("[");
         if (list != null) {
             for (int i = 0; i < list.size(); i++) {

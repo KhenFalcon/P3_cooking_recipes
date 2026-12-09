@@ -1,8 +1,5 @@
 .post-form {
-    padding: 8pt;
-    margin: 8pt;
     padding-top: 0;
-
     /* min-height: 50vh; */
 }
 
@@ -76,7 +73,7 @@
 }
 
 .post-form textarea {
-    width: 100%;
+    width: calc(100% - 8pt);
     height: 25vh;
     
     resize: vertical;
