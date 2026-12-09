@@ -1,6 +1,7 @@
 package uga.menik.csx370.models;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Recipe {
@@ -59,12 +60,98 @@ public class Recipe {
     public static List<String> parse(String dbList) {
         // TODO: parse the string from the database (ingredients, directions, etc.) into a List<String>
         // Consider importing json package if applicable
-        return null;
+
+        List<String> result = new ArrayList<>();
+        if (dbList == null || dbList.isBlank()) return result;
+        String s = dbList.strip();
+        int end = s.length() - 1; // index of the closing ']'
+        if (end < 1 || s.charAt(0) != '[' || s.charAt(end) != ']') throw invalid(dbList);
+
+        int i = skipSpaces(s, 1, end);
+        if (i == end) return result; // "[]"
+        while (true) {
+            if (s.charAt(i) != '"') throw invalid(dbList);
+            i++;
+            StringBuilder item = new StringBuilder();
+            while (true) {
+                if (i >= end) throw invalid(dbList); // string never closed
+                char c = s.charAt(i++);
+                if (c == '"') break;
+                if (c != '\\') {
+                    item.append(c);
+                    continue;
+                }
+                if (i >= end) throw invalid(dbList);
+                char escaped = s.charAt(i++);
+                switch (escaped) {
+                    case '"', '\\', '/' -> item.append(escaped);
+                    case 'b' -> item.append('\b');
+                    case 'f' -> item.append('\f');
+                    case 'n' -> item.append('\n');
+                    case 'r' -> item.append('\r');
+                    case 't' -> item.append('\t');
+                    case 'u' -> {
+                        if (i + 4 > end) throw invalid(dbList);
+                        int codeUnit = 0;
+                        for (int k = 0; k < 4; k++) {
+                            int digit = Character.digit(s.charAt(i + k), 16);
+                            if (digit < 0) throw invalid(dbList);
+                            codeUnit = codeUnit * 16 + digit;
+                        }
+                        item.append((char) codeUnit);
+                        i += 4;
+                    }
+                    default -> throw invalid(dbList);
+                }
+            }
+            result.add(item.toString());
+
+            i = skipSpaces(s, i, end);
+            if (i == end) return result;
+            if (s.charAt(i) != ',') throw invalid(dbList);
+            i = skipSpaces(s, i + 1, end);
+            if (i == end) throw invalid(dbList); // trailing comma
+        }
     }
 
     public static String stringify(List<String> list) {
         // TODO: stringify the List<String> (ingredients, directions, etc.) into a string in the same format as in the DB.
-        return null;
+
+        StringBuilder sb = new StringBuilder("[");
+        if (list != null) {
+            for (int i = 0; i < list.size(); i++) {
+                String item = list.get(i);
+                if (item == null) throw new IllegalArgumentException("List contains a null element");
+                if (i > 0) sb.append(", ");
+                sb.append('"');
+                for (char c : item.toCharArray()) {
+                    switch (c) {
+                        case '"' -> sb.append("\\\"");
+                        case '\\' -> sb.append("\\\\");
+                        case '\n' -> sb.append("\\n");
+                        case '\r' -> sb.append("\\r");
+                        case '\t' -> sb.append("\\t");
+                        default -> {
+                            if (c < 0x20) sb.append(String.format("\\u%04x", (int) c));
+                            else sb.append(c);
+                        }
+                    }
+                }
+                sb.append('"');
+            }
+        }
+        return sb.append(']').toString();
+    }
+
+    /** returns the index of the first non-whitespace char in s[from, end], or end */
+    private static int skipSpaces(String s, int from, int end) {
+        int i = from;
+        while (i < end && Character.isWhitespace(s.charAt(i))) i++;
+        return i;
+    }
+
+    private static IllegalArgumentException invalid(String text) {
+        return new IllegalArgumentException("Not a valid list of strings: " + text);
     }
 
     // --- Getter Methods --- 
