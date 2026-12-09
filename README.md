@@ -56,6 +56,25 @@ This project is meant to simulate an archive web application, where users can vi
 - Make sure Docker is running, and has a proper x370 container running.
 - Start the webapp. This can be done by running the appropriate `.bat` (windows) or `.sh` (linux) file.
     - If the running the appropriate start file does not work, try opening the file in a text-editor (or IDE) and copy-pasting the command directly into Powershell (this has been a re-occuring problem).  
+### AI Search Setup
+
+The AI Search feature uses Qwen2.5 through llama.cpp and runs locally using Docker.
+
+1. For the first-time setup, run:
+
+   ```bash
+   docker run --name recipe-ai -p 127.0.0.1:8090:8090 ghcr.io/ggml-org/llama.cpp:server -hf Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M --host 0.0.0.0 --port 8090 --alias recipe-ai
+   ```
+
+2. For future startups, simply run:
+
+   ```bash
+   docker start recipe-ai
+   ```
+
+3. Once the model is loaded, start the web application normally and navigate to the AI Search page.
+
+No API key is required. If the AI server is not running, the application will use regular keyword-based search instead.
 
 ## Database Credentials:
 ### JDBC Connection
@@ -78,7 +97,7 @@ This project is meant to simulate an archive web application, where users can vi
 ## Known Shortcomings:
 1) This project assumes that `dataset.csv` will remain unchanged.
 2) This project makes no attempt to evaluate the SQL tables. If it is missing, it will be added, but if a table has incorrect features or rows, this project will not check for or correct it.
-3) There is not currently a way to seach for specific recipes. This was originally planned, with a searchbar on the top of the page (front-end code is still there, just commented out). However, we simply ran out of time and was not able to implement this. 
+3) 3) The AI Search feature allows users to search for recipes using natural-language descriptions. However, the language model may not accurately interpret more complex requests, such as specific dietary restrictions or ingredient exclusions. The search also falls back to regular keyword matching if the AI model is unavailable.
 4) Originally, the home page was meant to show recipes the user can currently cook with the ingredients in their pantry (hence, why we have a pantry page). Sadly, this was not done in time, and so right now it only shows the most recent recipes that were posted.
 
 ## Third-Party Libraries
@@ -92,3 +111,7 @@ This project is meant to simulate an archive web application, where users can vi
 - **Jackson Databind** — reading and writing recipe JSON data; brought in transitively by the Spring Boot web starter.
 - **Font Awesome 5.15.3** — icon stylesheet loaded from cdnjs in the page header.
 - **JUnit 3.8.1** — test dependency.
+- **Qwen2.5-1.5B-Instruct (Q4_K_M)** — local language model used to interpret natural-language recipe searches and extract relevant keywords.
+- **llama.cpp** — runs the language model locally through a Docker container and provides an HTTP endpoint for AI inference.
+- **Java HTTP Client (`java.net.http`)** — built-in Java library used to communicate with the local AI server.
+- **Docker** — used to run both the MySQL database and the local AI server.
