@@ -32,7 +32,7 @@ SELECT r.recipeId, r.postDate, r.userId, u.firstName, u.lastName, r.title, r.dir
     LIMIT 50 OFFSET 0;
 -- NOTE: b.userId is the logged-in user (@userId)
 -- NOTE: LIMIT is defaulted to 50.
--- NOTE: OFFSET is for multiple pages, a feature that has not been implemented yet
+-- NOTE: OFFSET is used to generate one out of multiple pages
 -- this is used find a batch of (the most recent) 50 recipes to populate the home page.
 
 

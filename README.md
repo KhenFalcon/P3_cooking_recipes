@@ -17,7 +17,7 @@ This project is meant to simulate an archive web application, where users can vi
 
 **Mia Martinez:**
 - Created `queries.sql`
-- Created `prelim.txt`, `datasource.txt`, and 
+- Created `prelim.txt`, `datasource.txt`, and `db_design.pdf`
 - Managed Group-Contribution Form
 
 **Amy Vu:**
@@ -26,6 +26,7 @@ This project is meant to simulate an archive web application, where users can vi
 - Developed home page controller and service
 - Implemented recipe stringify and parse methods
 - Contributed to front-end code
+- Created database indexing and created `perf.txt`
 
 **Joshua Mark:**
 - Created github and markdown files
@@ -72,3 +73,15 @@ This project is meant to simulate an archive web application, where users can vi
 2) This project makes no attempt to evaluate the SQL tables. If it is missing, it will be added, but if a table has incorrect features or rows, this project will not check for or correct it.
 3) There is not currently a way to seach for specific recipes. This was originally planned, with a searchbar on the top of the page (front-end code is still there, just commented out). However, we simply ran out of time and was not able to implement this. 
 4) Originally, the home page was meant to show recipes the user can currently cook with the ingredients in their pantry (hence, why we have a pantry page). Sadly, this was not done in time, and so right now it only shows the most recent recipes that were posted.
+
+## Third-Party Libraries
+- **Spring Boot 3.1.4 / Spring Framework** — application startup and web framework. The project uses:
+  - `spring-boot-starter-web` for Spring MVC controllers and the embedded web server.
+  - `spring-boot-starter-mustache` for server-rendered Mustache templates.
+  - `spring-boot-starter-jdbc` for JDBC and database access (explicitly versioned 3.2.3 in `pom.xml`).
+- **Spring Security Crypto** — `BCryptPasswordEncoder` for password hashing; its version is managed by Spring Boot.
+- **MySQL Connector/J 8.0.33** — JDBC driver for MySQL.
+- **Apache Commons CSV 1.11.0** — parsing the recipe dataset CSV.
+- **Jackson Databind** — reading and writing recipe JSON data; brought in transitively by the Spring Boot web starter.
+- **Font Awesome 5.15.3** — icon stylesheet loaded from cdnjs in the page header.
+- **JUnit 3.8.1** — test dependency.
