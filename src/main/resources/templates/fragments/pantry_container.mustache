@@ -1,0 +1,17 @@
+<div class="container">
+    <!-- Pantry Section -->
+    <div class="container header-block">
+        <h1>My Pantry</h1>
+        <button type=button>Add Ingredient</button> 
+    </div>
+    <div class="framed">
+        {{#pantry}}
+            <div class="pantry-list">
+                {{> fragments/pantry}}
+            </div>
+        {{/pantry}}
+        {{^pantry}}
+            <p>We are having trouble connecting to your pantry :(</p>
+        {{/pantry}}
+    </div>
+</div>

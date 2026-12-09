@@ -38,6 +38,8 @@ nav a:hover {
 .framed {
     border: 0.8pt solid var(--frame-color);
     border-radius: 4pt;
+    padding: 8pt 16pt 8pt 16pt;
+    margin: 8pt;
 }
 
 .short-input {
