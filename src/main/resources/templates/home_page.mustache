@@ -15,6 +15,15 @@ This is a project developed by Dr. Menik to give the students an opportunity to 
     
     {{> fragments/recipes_container}}
 
+    <div class="content-center" style="margin: 20px 0; display: flex; gap: 16px; justify-content: center;">
+        {{#hasPrev}}
+            <a href="/?page={{prevPage}}">&larr; Previous</a>
+        {{/hasPrev}}
+        {{#hasNext}}
+            <a href="/?page={{nextPage}}">Next &rarr;</a>
+        {{/hasNext}}
+    </div>
+
     {{> fragments/footer}}
 
 </body>

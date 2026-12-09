@@ -5,11 +5,8 @@ This is a project developed by Dr. Menik to give the students an opportunity to 
 */
 package uga.menik.csx370.controllers;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
-import java.util.Comparator;
+import java.sql.SQLException;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -19,25 +16,24 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
-import uga.menik.csx370.models.Post;
 import uga.menik.csx370.models.Recipe;
-import uga.menik.csx370.services.PostService;
+import uga.menik.csx370.models.User;
+import uga.menik.csx370.services.RecipeService;
 import uga.menik.csx370.services.UserService;
-import uga.menik.csx370.utility.Utility;
 
 /**
- * This controller handles the home page and some of it's sub URLs.
+ * This controller handles the home page and some of its sub URLs.
  */
 @Controller
 @RequestMapping
 public class HomeController {
 
-    private final PostService postService;
+    private final RecipeService recipeService;
     private final UserService userService;
 
     @Autowired
-    public HomeController(PostService postService, UserService userService) {
-        this.postService = postService;
+    public HomeController(RecipeService recipeService, UserService userService) {
+        this.recipeService = recipeService;
         this.userService = userService;
     }
 
@@ -49,53 +45,37 @@ public class HomeController {
      * See notes in HashtagSearchController.java regarding URL parameters.
      */
     @GetMapping
-    public ModelAndView webpage(@RequestParam(name = "error", required = false) String error) {
+    public ModelAndView webpage(
+            @RequestParam(name = "page", defaultValue = "1") int page,
+            @RequestParam(name = "error", required = false) String error) {
         // See notes on ModelAndView in BookmarksController.java.
         ModelAndView mv = new ModelAndView("home_page");
+        User loggedInUser = userService.getLoggedInUser();
+        int currentPage = Math.max(1, page);
 
-        // Populates sample data.
-        List<Recipe> recipes = Utility.createSampleRecipes();
-        mv.addObject("recipes", recipes);
-
-        // If an error occured, you can set the following property with the
-        // error message to show the error message to the user.
-        // An error message can be optionally specified with a url query parameter too.
+        List<Recipe> recipes = List.of();
+        boolean hasNext = false;
         String errorMessage = error;
-        mv.addObject("errorMessage", errorMessage);
-
-        // Enable the following line if you want to show no content message.
-        // Do that if your content list is empty.
-        if(recipes.isEmpty())
-            mv.addObject("isNoContent", true);
-
-        mv.addObject("loggedInUser", userService.getLoggedInUser());
-        return mv;
-    }
-
-    /**
-     * This function handles the /createpost URL.
-     * This handles a post request that is going to be a form submission.
-     * The form for this can be found in the home page. The form has a
-     * input field with name = posttext. Note that the @RequestParam
-     * annotation has the same name. This makes it possible to access the value
-     * from the input from the form after it is submitted.
-     */
-    @PostMapping("/createpost")
-    public String createPost(@RequestParam(name = "posttext") String postText) {
-        System.out.println("User is creating post: " + postText);
 
         try {
-            // Redirect the user if the post creation is a success.
-            postService.createPost(postText);
-            return "redirect:/";
-
-        } catch (Exception e) {
-            // Redirect the user with an error message if there was an error.
+            List<Recipe> fetched = recipeService.getHomeRecipes(loggedInUser.getUserId(), currentPage);
+            hasNext = fetched.size() > RecipeService.HOME_RECIPE_LIMIT;
+            recipes = hasNext ? fetched.subList(0, RecipeService.HOME_RECIPE_LIMIT) : fetched;
+        } catch (SQLException e) {
             e.printStackTrace();
-            String message = URLEncoder.encode("Failed to create the post. Please try again.",
-                    StandardCharsets.UTF_8);
-            return "redirect:/?error=" + message;
+            errorMessage = "Could not load recipes. Please try again.";
         }
+
+        mv.addObject("recipes", recipes);
+        mv.addObject("hasPrev", currentPage > 1);
+        mv.addObject("prevPage", currentPage - 1);
+        mv.addObject("hasNext", hasNext);
+        mv.addObject("nextPage", currentPage + 1);
+        mv.addObject("errorMessage", errorMessage);
+        mv.addObject("isNoContent", recipes.isEmpty());
+        mv.addObject("loggedInUser", loggedInUser);
+
+        return mv;
     }
 
 }
