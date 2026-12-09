@@ -45,6 +45,12 @@ This project is meant to simulate an archive web application, where users can vi
 - Combined each groups video segments into the final demo video
 
 **Adiva Parisa:**
+- Developed the AI-powered recipe search feature.
+- Created the AI search controller, query interpretation service, and recipe matching service.
+- Integrated Qwen2.5 and llama.cpp using Docker to support natural-language recipe searches.
+- Developed the AI Search user interface and integrated existing recipe display components.
+- Implemented keyword-based fallback functionality when the AI service is unavailable.
+- Tested the AI search feature and its integration with the existing application.
 
 ## How to Use:
 - Make sure Docker is running, and has a proper x370 container running.
