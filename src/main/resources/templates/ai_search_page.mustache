@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+{{> fragments/html_header}}
+
+<body>
+
+    {{> fragments/top_bar}}
+
+    <div class="container">
+        <div class="framed">
+
+            <h2>AI Recipe Search</h2>
+
+            <p>Describe what you want to cook or 
+               what ingredients you have.</p>
+
+            <form action="/aisearch" method="get">
+
+                <input type="text"
+                       name="query"
+                       class="short-input full"
+                       placeholder="Something with chicken and rice..."
+                       value="{{query}}"
+                       required>
+
+                <button type="submit" class="action-button sumbit-button">
+                    Find Recipes
+                </button>
+
+            </form>
+
+            {{#searched}}
+                <h3>Results for "{{query}}"</h3>
+                <p>{{resultCount}} matching recipes found.</p>
+            {{/searched}}
+
+        </div>
+    </div>
+    {{> fragments/error_message}}
+
+    {{#searched}}
+        {{> fragments/no_content_message}}
+        {{> fragments/recipes_container}}
+    {{/searched}}
+
+    {{> fragments/footer}}
+
+</body>
+</html>
