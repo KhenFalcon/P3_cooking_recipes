@@ -1,16 +1,29 @@
 <div class="container framed">
-    <div class="post-form">
-        <form method="post" action="/postrecipe">
-            <label name="title" class="framed" placeholder="Title"></label>
+    <form class="post-form" method="post" action="/postrecipe">
+        <h1>Post a New Recipe</h1>
 
-            <textarea name="ingreds" class="framed">["1 apple", "2 oranges slices", "3 whole bananas"]
-            </textarea>
+        <div class="form-input-grid">
+            <div class="left-col">
+                <h3>Ingredients</h3>
+                {{> fragments/new_ingredient_input}}
+
+                <button type="button" class="action-button ingredient-button" onclick="removeIngredient()"> Remove Ingredient </button>
+                <button type="button" class="action-button ingredient-button" onclick="addIngredient()"> Add Ingredient </button>
+            </div>
             
-            <textarea name="directs" class="framed">["cut", "dice", "eat"]
-            </textarea>
+            <div class="right-col">
+                <h3>Directions</h3>
+                <textarea name="directs" class="framed directions">1. Boil water in a pot
+2. Once the water reaches a boil, carefully add eggs to the pot
+3. (Optional: add salt)
+4. Wait for 5-7 minutes
+5. Remove eggs from heat and wait for 60-seconds for the eggs to cool
+6. Remove egg shells, add salt, and enjoy
+                </textarea>
+            </div>
+        </div>
 
-            <button type="submit" class="action-button">Post Recipe</button>
-        </form>
-        <div class="clear"></div>
-    </div>
+        <button type="submit" class="action-button submit-button">Post Recipe</button>
+    </form>
+    <div class="clear"></div>
 </div>

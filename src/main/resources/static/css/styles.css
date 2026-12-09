@@ -10,6 +10,8 @@ This is a project developed by Dr. Menik to give the students an opportunity to 
     --box-color: #fff;
     --action-item-color: #657786;
     --highlight-color: #1da1f2;
+    --button-action-color: #ff0000;
+
 }
 body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -38,19 +40,6 @@ nav a:hover {
     border-radius: 4pt;
 }
 
-.action-button {
-    /* background-color: #657786; */
-    background-color: var(--box-color);;
-    color: var(--action-item-color);
-    border: 1.2pt solid var(--action-item-color);
-    border-radius: 16pt;
-    padding: 8pt 16pt;
-    cursor: pointer;
-}
-.action-button:hover {
-    color: var(--highlight-color);
-    border: 1.2pt solid var(--highlight-color);
-}
 .short-input {
     padding: 8pt 16pt;
     margin: 8pt;
@@ -81,21 +70,6 @@ nav a:hover {
 }
 .center-align{
     text-align: center;
-}
-.post-form textarea {
-    width: calc(100% - 16pt);
-    padding: 8pt;
-    margin: 8pt;
-    resize: vertical;
-    box-sizing: border-box;
-}
-.post-form textarea:hover {
-    border: 1.2pt solid var(--highlight-color);
-}
-.post-form .action-button {
-    float: right;
-    margin-right: 8pt;
-    margin-bottom: 8pt;
 }
 .post {
     padding: 16pt;
@@ -153,7 +127,7 @@ nav a:hover {
     margin-left: -4pt;
 }
 .post-actions .action-count:hover {
-    color: var(--action-item-color);
+    color: var(--button-action-color);
 }
 .post-actions *:hover {
     color: var(--highlight-color)
